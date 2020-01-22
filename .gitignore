@@ -1,0 +1,7 @@
+/coverage
+/demo/dist
+/es
+/node_modules
+/umd
+/.idea
+npm-debug.log*
