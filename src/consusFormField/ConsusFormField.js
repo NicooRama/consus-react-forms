@@ -44,7 +44,7 @@ export const ConsusFormField = React.memo(props => {
                 {labelContent}
             </label>}
             {childrenWithProps}
-            <Tooltip className={`${classes.tooltip}`}
+            <Tooltip className={classes.tooltip}
                      placement={tooltipPlacement}
                      isOpen={isOpen}
                      target={id}>
