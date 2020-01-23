@@ -22,6 +22,7 @@ const EmbbebedComponent = ({
                 submitting={isSubmitting}
                 name={"name"}
                 label={"Nombre"}
+                fixTooltip={true}
             >
                 <Field type={"text"} maxLength={100}/>
             </ConsusFormField>

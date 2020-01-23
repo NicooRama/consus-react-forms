@@ -26,7 +26,8 @@ export const ConsusFormField = React.memo(props => {
     function decorate(child){
         const decorateClass = classes.field;
         const className = child.props.className!=null ? `${decorateClass} ${child.props.className}`:decorateClass;
-        return {className,name, id}
+        console.log("Name:",name);
+        return {className, name, id}
     }
 
     const childrenWithProps = React.Children.map(children,
