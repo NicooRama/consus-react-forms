@@ -47,7 +47,4 @@ export const tooltipGlobals = {
             backgroundColor: colors.tooltip
         }
     },
-    ".fixed-form-tooltip": {
-        marginTop: 38
-    }
 };

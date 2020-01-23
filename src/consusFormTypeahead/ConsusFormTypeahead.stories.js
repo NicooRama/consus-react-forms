@@ -29,7 +29,7 @@ const EmbbebedComponent = ({
                 label={"Nombre"}
             >
                 <ConsusFormTypeahead options={options}
-                                     name={"name"}
+                                     value={values.name}
                                      onChange={setFieldValue}
                                      onBlur={setFieldTouched}
                                      isMulti={false}

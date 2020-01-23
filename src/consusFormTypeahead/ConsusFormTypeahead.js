@@ -15,7 +15,6 @@ export const ConsusFormTypeahead = React.memo(({
                                                    options,
                                                    id,
                                                    innerRef,
-                                                   // className = "",
                                                }) => {
     const handleChange = selected => {
         onChange(name, isMulti ? selected : selected[0])
@@ -42,8 +41,10 @@ export const ConsusFormTypeahead = React.memo(({
             multiple={isMulti}
             onBlur={handleBlur}
             selected={selectByProps()}
-            id={id ? id : name}
             ref={innerRef}
+            inputProps={{
+                id: id ? id : name
+            }}
         />
 
     )
@@ -51,7 +52,7 @@ export const ConsusFormTypeahead = React.memo(({
 
 ConsusFormTypeahead.propTypes = {
     options: PropTypes.array.isRequired,
-    name: PropTypes.string.isRequired,
+    name: PropTypes.string,
     isMulti: PropTypes.bool,
     onChange: PropTypes.func,
     onBlur: PropTypes.func,

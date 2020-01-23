@@ -6,17 +6,15 @@ import {handleChange, handleBlur} from "../funcHandlers";
 export const FormikHandlerWrapper = ({
                                          onChange,
                                          onBlur,
-                                         name,
                                          children,
-                                        id
+                                        ...props
                                      }) => {
 
     return (
         React.cloneElement(
             children,
             {
-                name,
-                id: id ? id : name,
+                ...props,
                 handleChange: handleChange(name, onChange),
                 handleBlur: handleBlur(name, onBlur)
             },
@@ -27,5 +25,6 @@ export const FormikHandlerWrapper = ({
 FormikHandlerWrapper.propTypes = {
     onChange: PropTypes.func.isRequired,
     onBlur: PropTypes.func.isRequired,
-    // name: PropTypes.string.isRequired,
+    name: PropTypes.string,
+    id: PropTypes.string,
 };

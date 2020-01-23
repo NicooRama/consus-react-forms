@@ -1,6 +1,6 @@
 export {ConsusFormConfig} from "./config";
 
-export {globalStyles, formGlobals, tooltipGlobals} from './global';
+export {globalStyles} from './global';
 export {stopSubmitPropagation} from './utils';
 export {
     decimalInputOnChange,

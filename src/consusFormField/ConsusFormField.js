@@ -17,16 +17,14 @@ export const ConsusFormField = React.memo(props => {
         className,
         labelClassName,
         tooltipPlacement,
-        fixTooltip= false,
-        id = name
+        id = name,
     } = props;
 
 
     /**Clona el objeto agregandole un className, name y id**/
-    function decorate(child){
+    function decorate(child) {
         const decorateClass = classes.field;
-        const className = child.props.className!=null ? `${decorateClass} ${child.props.className}`:decorateClass;
-        console.log("Name:",name);
+        const className = child.props.className != null ? `${decorateClass} ${child.props.className}` : decorateClass;
         return {className, name, id}
     }
 
@@ -39,22 +37,21 @@ export const ConsusFormField = React.memo(props => {
 
     const isOpen = (normalizeAccessor(touched) || submitting) && normalizeAccessor(errors) != null;
 
-    //FIXME: lo del fixTooltip esta re villero, es solo para que no rompan los Typeahead
     return (
         <div className={`${classes.group} ${className}`}>
-        {(label || labelContent) && <label className={labelClassName}>
-        {label}
-    {labelContent}
-</label>}
-    {fixTooltip && <div id={id}/>}
-        {childrenWithProps}
-    <Tooltip className={`${classes.tooltip} ${fixTooltip && classes.fixedTooltip}`}
-        placement={tooltipPlacement}
-        isOpen={isOpen}
-        target={id}>
-            {normalizeAccessor(errors)}
+            {(label || labelContent) && <label className={labelClassName}>
+                {label}
+                {labelContent}
+            </label>}
+            {childrenWithProps}
+            <Tooltip className={`${classes.tooltip}`}
+                     placement={tooltipPlacement}
+                     isOpen={isOpen}
+                     target={id}>
+                {normalizeAccessor(errors)}
             </Tooltip>
-            </div>
+
+        </div>
     )
 });
 
@@ -72,7 +69,7 @@ ConsusFormField.propTypes = {
 };
 
 ConsusFormField.defaultProps = {
-    tooltipPlacement : "bottom-end",
-    className : "",
-    labelClassName : "",
+    tooltipPlacement: "bottom-end",
+    className: "",
+    labelClassName: "",
 };

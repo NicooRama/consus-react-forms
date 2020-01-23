@@ -28,7 +28,7 @@ const EmbbebedComponent = ({
                 label={"Nombre"}
             >
                 <FormikHandlerWrapper onChange={setFieldValue} onBlur={setFieldTouched}
-                name={"name"}>
+                >
                     <Field type={"text"}/>
                 </FormikHandlerWrapper>
             </ConsusFormField>

@@ -6,7 +6,6 @@ export const ConsusFormConfig = {
         field: 'form-control',
         group: 'form-group',
         tooltip: 'form-tooltip',
-        fixedTooltip: 'fixed-form-tooltip',
     },
     colors: {
         tooltip: '#ec2900',
