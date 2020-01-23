@@ -9,6 +9,11 @@ export const ConsusFormConfig = {
     },
     colors: {
         tooltip: '#ec2900',
+    },
+    typeahead: {
+        emptyLabel: "No hay opciones",
+        placeholder: "Seleccione una opción",
+        labelKey: 'name'
     }
 };
 

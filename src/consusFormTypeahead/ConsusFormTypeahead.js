@@ -5,6 +5,8 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 
 import {handleBlur as tunedHandleBlur} from "../handlers";
 
+import {ConsusFormConfig} from "../config";
+
 export const ConsusFormTypeahead = React.memo(({
                                                    name,
                                                    value,
@@ -15,6 +17,7 @@ export const ConsusFormTypeahead = React.memo(({
                                                    options,
                                                    id,
                                                    innerRef,
+                                                   placeholder
                                                }) => {
     const handleChange = selected => {
         onChange(name, isMulti ? selected : selected[0])
@@ -31,9 +34,14 @@ export const ConsusFormTypeahead = React.memo(({
 
     labelKey = labelKey ? {labelKey} : {};
 
+    const config = {
+        ...ConsusFormConfig.typeahead,
+        placeholder: placeholder || ConsusFormConfig.typeahead.placeholder
+    };
+
     return (
         <Typeahead
-            //Config de bsTypeahead
+            {...config}
             {...labelKey}
             clearButton={isMulti}
             options={options}
@@ -42,9 +50,7 @@ export const ConsusFormTypeahead = React.memo(({
             onBlur={handleBlur}
             selected={selectByProps()}
             ref={innerRef}
-            inputProps={{
-                id: id ? id : name
-            }}
+            inputProps={{id: id || name}}
         />
 
     )

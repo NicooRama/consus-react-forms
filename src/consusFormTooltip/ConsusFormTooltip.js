@@ -8,10 +8,11 @@ export const ConsusFormTooltip = React.memo(({
                                       errors,
                                       touched,
                                       submitting,
-                                      placement,
+                                      placement = "bottom-end",
                                       name,
-                                      id
+                                      target
                                   }) => {
+    //se usa por si un valor de errors/touched esta dentro de un objeto
     const normalizeAccessor = (errorsTouched) => ObjectUtils.normalizeAccessor(errorsTouched, name);
     const isOpen = (normalizeAccessor(touched) || submitting) && normalizeAccessor(errors) != null;
 
@@ -20,10 +21,16 @@ export const ConsusFormTooltip = React.memo(({
             className={classes.tooltip}
             placement={placement}
             isOpen={isOpen}
-            target={id}>
+            target={target}>
             {normalizeAccessor(errors)}
         </Tooltip>
     )
 });
 
-ConsusFormTooltip.propTypes = {};
+ConsusFormTooltip.propTypes = {
+    name: PropTypes.string.isRequired,
+    submitting: PropTypes.bool.isRequired,
+    errors: PropTypes.any.isRequired,
+    touched: PropTypes.any.isRequired,
+    placement: PropTypes.string,
+};

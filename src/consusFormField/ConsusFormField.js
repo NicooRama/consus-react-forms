@@ -3,6 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {ObjectUtils} from "@consus/js-utils";
 import {classes} from "../config";
+import {ConsusFormTooltip} from "../consusFormTooltip/ConsusFormTooltip";
 
 /**FIXME: OPTIMIZAR ESTE COMPONENTE**/
 export const ConsusFormField = React.memo(props => {
@@ -11,7 +12,6 @@ export const ConsusFormField = React.memo(props => {
         touched,
         submitting,
         label,
-        labelContent,
         name,
         children,
         className,
@@ -19,8 +19,6 @@ export const ConsusFormField = React.memo(props => {
         tooltipPlacement,
         id = name,
     } = props;
-
-
     /**Clona el objeto agregandole un className, name y id**/
     function decorate(child) {
         const decorateClass = classes.field;
@@ -32,24 +30,16 @@ export const ConsusFormField = React.memo(props => {
         (child, index) => index === 0 ? React.cloneElement(child, decorate(child)) : child
     );
 
-    //se usa por si un valor de errors/touched esta dentro de un objeto
-    const normalizeAccessor = (errorsTouched) => ObjectUtils.normalizeAccessor(errorsTouched, name);
-
-    const isOpen = (normalizeAccessor(touched) || submitting) && normalizeAccessor(errors) != null;
-
     return (
         <div className={`${classes.group} ${className}`}>
-            {(label || labelContent) && <label className={labelClassName}>
-                {label}
-                {labelContent}
-            </label>}
+            {label && <label className={labelClassName}> {label} </label>}
             {childrenWithProps}
-            <Tooltip className={classes.tooltip}
-                     placement={tooltipPlacement}
-                     isOpen={isOpen}
-                     target={id}>
-                {normalizeAccessor(errors)}
-            </Tooltip>
+            <ConsusFormTooltip placement={tooltipPlacement}
+                               errors={errors}
+                               touched={touched}
+                               submitting={submitting}
+                               name={name}
+                               target={id}/>
 
         </div>
     )
@@ -57,8 +47,7 @@ export const ConsusFormField = React.memo(props => {
 
 //TODO: cambiar los any
 ConsusFormField.propTypes = {
-    label: PropTypes.string,
-    labelContent: PropTypes.node,
+    label: PropTypes.node,
     name: PropTypes.string.isRequired,
     className: PropTypes.string,
     labelClassName: PropTypes.string,
