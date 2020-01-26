@@ -3,7 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {ObjectUtils} from "@consus/js-utils";
 import {classes} from "../config";
-import {ConsusFormTooltip} from "../consusFormTooltip/ConsusFormTooltip";
+import {ConsusFormTooltip} from "../formTooltip/ConsusFormTooltip";
 
 /**FIXME: OPTIMIZAR ESTE COMPONENTE**/
 export const ConsusFormField = React.memo(props => {

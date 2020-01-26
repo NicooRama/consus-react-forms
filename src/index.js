@@ -1,6 +1,6 @@
 export {ConsusFormConfig} from "./config";
 
-export {globalStyles} from './global';
+export {globalStyles, tooltipGlobals, formGlobals, ConsusFormGlobals} from './global';
 export {stopSubmitPropagation} from './utils';
 export {
     decimalInputOnChange,
@@ -12,4 +12,7 @@ export {
     FormikHandlerWrapper
 } from './handlers';
 
-export {ConsusFormField} from './consusFormField/ConsusFormField';
+export {ConsusFormField} from './formField/ConsusFormField';
+export {ConsusFormClickOptions} from './formClickOptions/ConsusFormClickOptions';
+export {ConsusFormTypeahead} from './formTypeahead/ConsusFormTypeahead';
+export {ConsusFormTooltip} from './formTooltip/ConsusFormTooltip';

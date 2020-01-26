@@ -16,7 +16,7 @@
   },
   "peerDependencies": {
     "react": "^16.12.0",
-    "@consus/react-iu": "^1.0.0",
+    "@consus/react-iu": "^1.1.0",
     "formik": "^2.1.2",
     "webpack": "4.41.0"
   },
@@ -42,6 +42,7 @@
     "@babel/plugin-syntax-dynamic-import": "^7.2.0",
     "@babel/preset-env": "^7.7.6",
     "@babel/preset-react": "^7.0.0",
+    "@consus/react-iu": "^1.1.0",
     "@emotion/babel-preset-css-prop": "^10.0.17",
     "@emotion/core": "^10.0.17",
     "@storybook/addon-a11y": "^5.1.11",
@@ -63,6 +64,7 @@
     "node-sass": "^4.12.0",
     "npm-run-all": "^4.1.5",
     "prop-types": "^15.7.2",
+    "react-router-dom": "^5.1.2",
     "rollup": "^1.20.3",
     "rollup-plugin-babel": "^4.3.3",
     "rollup-plugin-commonjs": "^10.1.0",
