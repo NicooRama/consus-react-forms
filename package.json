@@ -1,6 +1,6 @@
 {
   "name": "@consus/react-forms",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "description": "",
   "license": "ISC",
   "main": "lib/index.js",
@@ -29,6 +29,7 @@
     "date-fns": "^2.0.0-beta.5",
     "formik": "^2.1.2",
     "react-bootstrap-typeahead": "^3.4.7",
+    "react-select": "^3.0.8",
     "react-toastify": "^5.3.2",
     "reactstrap": "^8.0.1",
     "rollup-plugin-sourcemaps": "^0.5.0",
@@ -78,7 +79,7 @@
     "webpack-blocks": "^2.0.1"
   },
   "files": [
-    "lib"
+    "dist"
   ],
   "author": ""
 }
