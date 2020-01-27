@@ -1,5 +1,6 @@
 {
   "name": "@consus/react-forms",
+  "main": "dist/index.js",
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
