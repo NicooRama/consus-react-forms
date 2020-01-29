@@ -13,6 +13,11 @@ export const formGlobals = {
             display: "inline-block",
             width: "calc(100% - 50px - 50px)",
             marginRight: "1rem"
+        },
+        ".form-group": {
+            label: {
+                display: 'flex',
+            }
         }
     },
     ".bsTypeahead": {

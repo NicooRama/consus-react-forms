@@ -1,7 +1,5 @@
-import {Tooltip} from "reactstrap";
 import React from 'react';
 import PropTypes from 'prop-types';
-import {ObjectUtils} from "@consus/js-utils";
 import {classes} from "../config";
 import {ConsusFormTooltip} from "../formTooltip/ConsusFormTooltip";
 
