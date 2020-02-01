@@ -9,7 +9,8 @@ export {
     handleCapitalizeChange,
     handleChange,
     handleBlur,
-    FormikHandlerWrapper
+    consusFormArrayHandler,
+    FormikHandlerWrapper,
 } from './handlers';
 
 export {ConsusFormField} from './formField/ConsusFormField';
