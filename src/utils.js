@@ -4,3 +4,17 @@ export const stopSubmitPropagation = (handleSubmit) => {
         handleSubmit(e);
     };
 };
+
+export const keyboardSliceFix = ()=>{
+    if(/Android [0-9]/.test(navigator.appVersion)) {
+        window.addEventListener("resize", function() {
+            if(document.activeElement.tagName==="INPUT" ||
+                document.activeElement.tagName==="TEXTAREA" ||
+                document.activeElement.tagName==="SELECT") {
+                window.setTimeout(function() {
+                    document.activeElement.scrollIntoViewIfNeeded();
+                },0);
+            }
+        })
+    }
+};

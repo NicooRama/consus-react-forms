@@ -1,7 +1,7 @@
 export {ConsusFormConfig} from "./config";
 
 export {globalStyles, tooltipGlobals, formGlobals, ConsusFormGlobals} from './global';
-export {stopSubmitPropagation} from './utils';
+export {stopSubmitPropagation, keyboardSliceFix} from './utils';
 export {
     decimalInputOnChange,
     capitalizeInputOnChange,
