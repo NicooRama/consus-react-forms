@@ -18,3 +18,4 @@ export {ConsusFormClickOptions} from './formClickOptions/ConsusFormClickOptions'
 export {ConsusFormTypeahead} from './formTypeahead/ConsusFormTypeahead';
 export {ConsusFormTooltip} from './formTooltip/ConsusFormTooltip';
 export {ConsusFormArray} from './formArray/ConsusFormArray';
+export {ConsusYup, alphanumericSpace} from './validations';
