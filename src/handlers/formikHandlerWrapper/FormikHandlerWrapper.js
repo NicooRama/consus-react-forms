@@ -15,8 +15,8 @@ export const FormikHandlerWrapper = ({
             children,
             {
                 ...props,
-                handleChange: handleChange(name, onChange),
-                handleBlur: handleBlur(name, onBlur)
+                onChange: handleChange(name, onChange),
+                onBlur: handleBlur(name, onBlur)
             },
         )
     )
