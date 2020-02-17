@@ -43,5 +43,7 @@ export const ConsusYup = {
     objectRequired: (msg = "Seleccione una opcion") => Yup.object().nullable().required(msg),
     date: (msg = "Ingrese una fecha y hora") => Yup.date().typeError(msg).required(msg),
     string: (msg) => Yup.string().required(msg),
-    mail
+    mail,
+    password: (msg = "Debe ingresar una contraseña") => Yup.string().nullable().min(8, "La contraseña debe tener al menos 8 caracteres").required(msg),
+    confirmPassword: (ref = 'password') => Yup.string().equalTo(Yup.ref(ref), 'Las contraseñas ingresadas no coinciden').required('Debe reingresar la contraseña'),
 };
