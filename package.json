@@ -2,7 +2,7 @@
   "name": "@consus/react-forms",
   "main": "dist/index.js",
   "module": "dist/index.js",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "",
   "license": "ISC",
   "scripts": {
