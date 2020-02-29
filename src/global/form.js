@@ -37,6 +37,6 @@ export const formGlobals = {
     },
     ".minusPlusPanel": {
         margin: "0 auto 1rem",
-        alignSelf: "flex-end"
+        alignSelf: "center"
     }
 };

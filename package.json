@@ -11,7 +11,8 @@
     "storybook": "start-storybook -p 6007",
     "build-storybook": "build-storybook",
     "start": "build-storybook",
-    "public": "npm run build && git add . && git commit -m \"correcciones\" && git push origin master"
+    "public": "npm run build && git add . && git commit -m \"correcciones\" && git push origin master",
+    "unsafe-publish": "npm run build && git add . && git commit -m \"unsafe publish\" && git push origin master && npm version patch && npm publish"
   },
   "peerDependencies": {
     "react": "^16.12.0",

@@ -43,7 +43,7 @@ export const ConsusFormTypeahead = React.memo(({
         <Typeahead
             {...config}
             {...labelKey}
-            clearButton={isMulti}
+            clearButton={true}
             options={options}
             onChange={handleChange}
             multiple={isMulti}
