@@ -1,3 +1,7 @@
+export const formTitle = (titleForNew, isEditing, entity, display = 'name') => (
+    !isEditing ? titleForNew : (entity ? entity[display] : '...')
+);
+
 export const stopSubmitPropagation = (handleSubmit) => {
     return (e) => {
         e.stopPropagation();
