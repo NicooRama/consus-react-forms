@@ -36,8 +36,10 @@ export const ConsusYup = {
         return validation;
     },
     number: (max = 1000, required = true) => {
-        const yup = Yup.number().typeError("Ingrese un número").max(max, `Debe ser menor a ${max}`)
-                           .positive("Ingrese un número mayor a 0");
+        let yup = Yup.number();
+        if (required) { yup = yup.typeError("Ingrese un número") }
+        yup = yup.max(max, `Debe ser menor a ${max}`).positive("Ingrese un número mayor a 0");
+
         return required ? yup.required("Ingrese un número") : yup;
         },
     objectRequired: (msg = "Seleccione una opcion") => Yup.object().nullable().required(msg),
