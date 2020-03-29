@@ -18,6 +18,7 @@ export const FieldRowForm = ({
                                  component = 'input',
                                  componentProps = {},
                                  disabled,
+                                 size = 'lg',
                                  onPlusClick,
                                  onMinusClick
                              }) => {
@@ -39,13 +40,13 @@ export const FieldRowForm = ({
                                  id={normalizedId}
                                  touched={touched}
                                  errors={errors} submitting={isSubmitting}>
-                    <FastField component={component} disabled={normalizedDisabled()} {...componentProps}/>
+                    <FastField className={size === 'sm' ? 'form-control-sm' : ''} component={component} disabled={normalizedDisabled()} {...componentProps}/>
                 </ConsusFormField>
             </Col>
             <div className={"minusPlusPanel mr-md-3 mr-sm-3 mr-lg-3"}>
-                <MinusButton className={"d-inline-block mr-1"}
+                <MinusButton className={`d-inline-block mr-1 ${size === 'sm' ? 'btn-sm' : ''}`}
                              onClick={onMinusClick}/>
-                <PlusButton className={"d-inline-block"}
+                <PlusButton className={`d-inline-block ${size === 'sm' ? 'btn-sm' : ''}`}
                             onClick={onPlusClick}/>
             </div>
         </Row>

@@ -2,7 +2,7 @@ import {ObjectUtils} from "@consus/js-utils";
 import React from "react";
 import {PlusButton} from "@consus/react-iu";
 
-export const consusFormArrayHandler = (arrayValue, newItemConstructor = String) => {
+export const consusFormArrayHandler = (arrayValue, newItemConstructor = String, buttonClassName = '') => {
     const pushItem = (arrayHelpers) => {
         return () => arrayHelpers.push(new newItemConstructor());
     };
@@ -22,7 +22,7 @@ export const consusFormArrayHandler = (arrayValue, newItemConstructor = String) 
             <div>
                 {
                     arrayValue && arrayValue.length === 0 && (
-                        <PlusButton className={"d-inline-block"} onClick={pushItem(arrayHelpers)}/>
+                        <PlusButton className={`d-inline-block ${buttonClassName}`} onClick={pushItem(arrayHelpers)}/>
                     )
                 }
             </div>

@@ -12,9 +12,10 @@ export const ConsusFormArray = ({
                                     title,
                                     newValueConstructor,
                                     children,
+                                    size='lg'
                                 }) => {
     const arrayValue = ObjectUtils.normalizeAccessor(values,name);
-    const arrayHandler = consusFormArrayHandler(arrayValue, newValueConstructor);
+    const arrayHandler = consusFormArrayHandler(arrayValue, newValueConstructor, size==='sm' ? 'btn-sm': '');
     return (
         <FieldArray name={name}
                     render={arrayHelpers => {
@@ -27,9 +28,10 @@ export const ConsusFormArray = ({
                                             arrayValue.map((value, index) => (
                                                     <div key={index} className={"no-gutters"}>
                                                         {React.cloneElement(children, {
-                                                            value: value,
-                                                            index: index,
-                                                            name: name,
+                                                            value,
+                                                            index,
+                                                            name,
+                                                            size,
                                                             onPlusClick: arrayHandler.addItem(arrayHelpers, index),
                                                             onMinusClick: arrayHandler.removeItem(arrayHelpers, index)
                                                         })}
