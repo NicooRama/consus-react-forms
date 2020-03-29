@@ -25,10 +25,13 @@ export const FieldRowForm = ({
     let normalizedId = `${name}${index}`;
     if(propertyName) {
         normalizedName += `.${propertyName}`;
-        normalizedId += propertyName.replace(/./g, '');
+        normalizedId += propertyName.replace(/\./g, '');
     }
+    normalizedId = normalizedId.replace(/\./g, '');
 
     const normalizedDisabled = () => disabled ? disabled(ObjectUtils.normalizeAccessor(values, normalizedName)) : false;
+
+    console.log(normalizedId, normalizedName)
 
     return (
         <Row>

@@ -14,6 +14,7 @@ export const ConsusFormArray = ({
                                     children,
                                 }) => {
     const arrayValue = ObjectUtils.normalizeAccessor(values,name);
+    console.log('ARRAY VALUE:',arrayValue);
     const arrayHandler = consusFormArrayHandler(arrayValue, newValueConstructor);
     return (
         <FieldArray name={name}

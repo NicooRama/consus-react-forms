@@ -15,7 +15,7 @@ export const ConsusFormField = React.memo(props => {
         className,
         labelClassName,
         tooltipPlacement,
-        id = name.replace(/\./g, ''),
+        id = name,
         decorateClass = classes.field
     } = props;
     /**Clona el objeto agregandole un className, name y id**/
