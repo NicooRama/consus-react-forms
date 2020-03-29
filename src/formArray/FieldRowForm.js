@@ -31,8 +31,6 @@ export const FieldRowForm = ({
 
     const normalizedDisabled = () => disabled ? disabled(ObjectUtils.normalizeAccessor(values, normalizedName)) : false;
 
-    console.log(normalizedId, normalizedName)
-
     return (
         <Row>
             {showNumber && <label className={"mb-0 ml-md-3 ml-sm-3 ml-lg-3"}>{index + 1}</label>}
