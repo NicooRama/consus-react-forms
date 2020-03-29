@@ -12,7 +12,8 @@ export const ConsusFormArray = ({
                                     newValueConstructor,
                                     children,
                                 }) => {
-    const arrayHandler = consusFormArrayHandler(values, name, newValueConstructor);
+    const arrayValue = ObjectUtils.normalizeAccessor(values,name);
+    const arrayHandler = consusFormArrayHandler(arrayValue, newValueConstructor);
     return (
         <FieldArray name={name}
                     render={arrayHelpers => {
@@ -21,8 +22,8 @@ export const ConsusFormArray = ({
                                 {showTitle && <Subtitle border bold spacing="b" size="xs"> {title} </Subtitle>}
                                 <div>
                                     {
-                                        values[name] && values[name].length > 0 && (
-                                            values[name].map((value, index) => (
+                                        arrayValue && arrayValue.length > 0 && (
+                                            arrayValue.map((value, index) => (
                                                     <div key={index} className={"no-gutters"}>
                                                         {React.cloneElement(children, {
                                                             value: value,
