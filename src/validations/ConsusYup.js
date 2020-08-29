@@ -3,12 +3,16 @@ import validator from 'validator';
 import {alphanumericSpace} from "./regularExpressions";
 import {StrUtils} from "@consus/js-utils";
 
-const mail = (msg = "Debe ingresar un mail") => {
-    return Yup.string()
+const mail = (msg = "Debe ingresar un mail", required = true) => {
+    const validation = Yup.string()
               .test('mail', "El mail ingresado es incorrecto", (value) => {
                   if(StrUtils.isEmpty(value)) return true;
                   return validator.isEmail(value);
-            }).required(msg);
+            });
+    if(required) {
+        validation.required(msg);
+    };
+    return validation;
 };
 
 function equalTo(ref, msg) {
@@ -35,9 +39,9 @@ export const ConsusYup = {
         }
         return validation;
     },
-    number: (max = 1000, required = true) => {
+    number: (max = 1000, required = true, requiredMsg = "Ingrese un número") => {
         let yup = Yup.number();
-        if (required) { yup = yup.typeError("Ingrese un número") }
+        if (required) { yup = yup.typeError(requiredMsg) }
         yup = yup.max(max, `Debe ser menor a ${max}`).positive("Ingrese un número mayor a 0");
 
         return required ? yup.required("Ingrese un número") : yup;
