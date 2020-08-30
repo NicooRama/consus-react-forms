@@ -3,16 +3,12 @@ import validator from 'validator';
 import {alphanumericSpace} from "./regularExpressions";
 import {StrUtils} from "@consus/js-utils";
 
-const mail = (msg = "Debe ingresar un mail", required = true) => {
-    const validation = Yup.string()
-              .test('mail', "El mail ingresado es incorrecto", (value) => {
-                  if(StrUtils.isEmpty(value)) return true;
-                  return validator.isEmail(value);
-            });
-    if(required) {
-        validation.required(msg);
-    };
-    return validation;
+const mail = (msg = "Debe ingresar un mail") => {
+    return Yup.string()
+        .test('mail', "El mail ingresado es incorrecto", (value) => {
+            if(StrUtils.isEmpty(value)) return true;
+            return validator.isEmail(value);
+        }).required(msg);
 };
 
 function equalTo(ref, msg) {
