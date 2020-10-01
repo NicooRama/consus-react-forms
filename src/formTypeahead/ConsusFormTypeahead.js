@@ -19,6 +19,7 @@ export const ConsusFormTypeahead = React.memo(({
                                                    innerRef,
                                                    placeholder,
                                                    autocomplete = false,
+                                                   inputProps,
                                                    ...props
                                                }) => {
     const handleChange = selected => {
@@ -45,6 +46,7 @@ export const ConsusFormTypeahead = React.memo(({
         <Typeahead
             {...config}
             {...labelKey}
+            {...props}
             clearButton={true}
             options={options}
             onChange={handleChange}
@@ -52,7 +54,7 @@ export const ConsusFormTypeahead = React.memo(({
             onBlur={handleBlur}
             selected={selectByProps()}
             ref={innerRef}
-            inputProps={{id: id || name, autoComplete: autocomplete ? 'on' : 'off', ...props}}
+            inputProps={{id: id || name, autoComplete: autocomplete ? 'on' : 'off', ...inputProps}}
         />
 
     )
