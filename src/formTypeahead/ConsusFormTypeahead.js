@@ -20,7 +20,8 @@ export const ConsusFormTypeahead = React.memo(({
                                                    placeholder,
                                                    autocomplete = false,
                                                    inputProps,
-                                                   ...props
+                                                   allowNew = false,
+                                                   newSelectionPrefix = '',
                                                }) => {
     const handleChange = selected => {
         onChange(name, isMulti ? selected : selected[0])
@@ -54,6 +55,8 @@ export const ConsusFormTypeahead = React.memo(({
             onBlur={handleBlur}
             selected={selectByProps()}
             ref={innerRef}
+            allowNew={allowNew}
+            newSelectionPrefix={newSelectionPrefix}
             inputProps={{id: id || name, autoComplete: autocomplete ? 'on' : 'off', ...inputProps}}
         />
 
