@@ -32,6 +32,7 @@ const EmbbebedComponent = ({
                                      value={values.name}
                                      onChange={setFieldValue}
                                      onBlur={setFieldTouched}
+                                     handleOnInputChange={true}
                                      isMulti={false}
                 />
             </ConsusFormField>
