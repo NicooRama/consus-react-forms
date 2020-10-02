@@ -3,9 +3,9 @@ import validator from 'validator';
 import {alphanumericSpace} from "./regularExpressions";
 import {StrUtils} from "@consus/js-utils";
 
-const mail = (msg = "Debe ingresar un mail") => {
+const mail = (msg = "Debe ingresar un mail", formatErrorMsg = "El mail ingresado es incorrecto") => {
     return Yup.string()
-        .test('mail', "El mail ingresado es incorrecto", (value) => {
+        .test('mail', formatErrorMsg, (value) => {
             if(StrUtils.isEmpty(value)) return true;
             return validator.isEmail(value);
         }).required(msg);
