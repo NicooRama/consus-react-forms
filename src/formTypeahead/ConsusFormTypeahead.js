@@ -13,6 +13,7 @@ export const ConsusFormTypeahead = React.memo(({
                                                    isMulti = false,
                                                    handleOnInputChange = false,
                                                    onChange,
+                                                   onSelect = () => {},
                                                    onBlur,
                                                    labelKey,
                                                    options,
@@ -25,6 +26,7 @@ export const ConsusFormTypeahead = React.memo(({
                                                    newSelectionPrefix = '',
                                                }) => {
     const handleChange = selected => {
+        onSelect(isMulti ? selected : selected[0]);
         onChange(name, isMulti ? selected : selected[0])
     };
 
@@ -51,6 +53,7 @@ export const ConsusFormTypeahead = React.memo(({
         <Typeahead
             {...config}
             {...labelKey}
+            id={'th'+(id || name)}
             clearButton={true}
             options={options}
             onInputChange={handleInputChange}
