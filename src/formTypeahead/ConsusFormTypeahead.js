@@ -24,6 +24,7 @@ export const ConsusFormTypeahead = React.memo(({
                                                    inputProps,
                                                    allowNew = false,
                                                    newSelectionPrefix = '',
+                                                   positionFixed= false,
                                                }) => {
     const handleChange = selected => {
         onSelect(isMulti ? selected : selected[0]);
@@ -65,6 +66,7 @@ export const ConsusFormTypeahead = React.memo(({
             allowNew={allowNew}
             newSelectionPrefix={newSelectionPrefix}
             inputProps={{id: id || name, autoComplete: autocomplete ? 'on' : 'off', ...inputProps}}
+            positionFixed={positionFixed}
         />
 
     )
