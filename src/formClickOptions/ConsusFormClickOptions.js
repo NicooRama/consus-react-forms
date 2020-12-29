@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import {ConsusFormTooltip} from "../formTooltip/ConsusFormTooltip";
 import {TagList} from "@consus/react-iu";
 /** @jsx jsx */
-import { jsx } from '@emotion/core'
+import {jsx} from '@emotion/core'
 
 
 const styles = {
@@ -15,6 +15,7 @@ const styles = {
 };
 
 export const ConsusFormClickOptions = React.memo(({
+                                                      className = '',
                                                       name,
                                                       label,
                                                       display,
@@ -26,7 +27,7 @@ export const ConsusFormClickOptions = React.memo(({
                                                       touched,
                                                       options,
                                                       setFieldValue,
-                                                      selected
+                                                      selected,
                                                   }) => {
     // onChange = onChange ? onChange
     //     : (choosedOption) => setFieldValue(name, choosedOption);
@@ -35,7 +36,7 @@ export const ConsusFormClickOptions = React.memo(({
     onChange = onChange || ((choosedOption) => setFieldValue(name, choosedOption));
 
     return (
-        <div css={styles}>
+        <div css={styles} className={className}>
             <label id={id}>{label}</label>
             <ConsusFormTooltip name={name}
                                placement={tooltipPlacement}
@@ -48,4 +49,16 @@ export const ConsusFormClickOptions = React.memo(({
     )
 });
 
-ConsusFormClickOptions.propTypes = {};
+ConsusFormClickOptions.propTypes = {
+    name: PropTypes.string.isRequired,
+    display: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
+    id: PropTypes.string,
+    tooltipPlacement: PropTypes.string,
+    onChange: PropTypes.func,
+    setFieldValue: PropTypes.func,
+    errors: PropTypes.object,
+    touched: PropTypes.object,
+    options: PropTypes.array,
+    selected: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+    className: PropTypes.string,
+};

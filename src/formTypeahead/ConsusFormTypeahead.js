@@ -9,11 +9,13 @@ import {ConsusFormConfig} from "../config";
 
 export const ConsusFormTypeahead = React.memo(({
                                                    name,
+                                                   className = '',
                                                    value,
                                                    isMulti = false,
                                                    handleOnInputChange = false,
                                                    onChange,
-                                                   onSelect = () => {},
+                                                   onSelect = () => {
+                                                   },
                                                    onBlur,
                                                    labelKey,
                                                    options,
@@ -24,14 +26,14 @@ export const ConsusFormTypeahead = React.memo(({
                                                    inputProps,
                                                    allowNew = false,
                                                    newSelectionPrefix = '',
-                                                   positionFixed= false,
+                                                   positionFixed = false,
                                                }) => {
     const handleChange = selected => {
         onSelect(isMulti ? selected : selected[0]);
         onChange(name, isMulti ? selected : selected[0])
     };
 
-    const handleInputChange =  handleOnInputChange ? (text) => onChange(name, text) : undefined;
+    const handleInputChange = handleOnInputChange ? (text) => onChange(name, text) : undefined;
 
 
     const handleBlur = tunedHandleBlur(name, onBlur);
@@ -54,7 +56,8 @@ export const ConsusFormTypeahead = React.memo(({
         <Typeahead
             {...config}
             {...labelKey}
-            id={'th'+(id || name)}
+            className={className}
+            id={'th' + (id || name)}
             clearButton={true}
             options={options}
             onInputChange={handleInputChange}
@@ -82,5 +85,5 @@ ConsusFormTypeahead.propTypes = {
     id: PropTypes.string,
     innerRef: PropTypes.any,
     autocomplete: PropTypes.bool,
-    // className: PropTypes.string
+    className: PropTypes.string
 };

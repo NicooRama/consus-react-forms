@@ -5,6 +5,7 @@ import {classes} from "../config";
 import {ObjectUtils} from "@consus/js-utils";
 
 export const ConsusFormTooltip = React.memo(({
+    className = '',
                                       errors,
                                       touched,
                                       submitting,
@@ -18,7 +19,7 @@ export const ConsusFormTooltip = React.memo(({
 
     return (
         <Tooltip
-            className={classes.tooltip}
+            className={`${classes.tooltip} ${className}`}
             placement={placement}
             isOpen={isOpen}
             target={target}>
@@ -28,6 +29,7 @@ export const ConsusFormTooltip = React.memo(({
 });
 
 ConsusFormTooltip.propTypes = {
+    className: PropTypes.string,
     name: PropTypes.string.isRequired,
     submitting: PropTypes.bool.isRequired,
     errors: PropTypes.any.isRequired,
