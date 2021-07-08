@@ -3,7 +3,7 @@ import React from 'react';
 import {Col, Row} from "reactstrap";
 import {FastField} from "formik";
 import {ObjectUtils} from "@consus/js-utils";
-import {MinusButton, PlusButton} from "@consus/react-iu/lib/index";
+import {MinusButton, PlusButton} from "@consus/react-iu";
 import {ConsusFormField} from "..";
 
 export const FieldRowForm = ({

@@ -1,6 +1,6 @@
 import React from 'react';
 import {FieldArray} from "formik";
-import {Subtitle} from "@consus/react-iu/lib/index";
+import {Subtitle} from "@consus/react-iu";
 import PropTypes from 'prop-types';
 import {consusFormArrayHandler} from "../handlers";
 import {ObjectUtils} from "@consus/js-utils";
