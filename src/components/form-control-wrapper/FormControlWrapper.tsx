@@ -21,17 +21,21 @@ export const FormControlWrapper = ({
     return (<div css={styles} className={className}>
         {label && <label className={'form-label'}>{label}</label>}
         <Field name={name}>
-            {({field, form}: any) => (
-                <div>
-                    {
-                        children({form, field})
-                    }
-                    {
-                        showFormErrors(form.touched, form.errors, form.submitCount, name) &&
-                        <Body className={'error-message'} size={'md'}>{getIn(form.errors, name)}</Body>
-                    }
-                </div>
-            )}
+            {({field, form}: any) => {
+                console.log(field, form)
+
+                return  (
+                    <div>
+                        {
+                            children({form, field})
+                        }
+                        {
+                            showFormErrors(form.touched, form.errors, form.submitCount, name) &&
+                            <Body className={'error-message'} size={'md'}>{getIn(form.errors, name)}</Body>
+                        }
+                    </div>
+                )
+            }}
         </Field>
     </div>)
 };
