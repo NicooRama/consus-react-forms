@@ -1,2 +1,0 @@
-export const ybNormalizeUrl = (url) => url.replace("watch?v=","embed/");
-export const ybRegexValidation = /^(?:https?:\/\/)?(?:m\.|www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))((\w|-){11})(?:\S+)?$/;

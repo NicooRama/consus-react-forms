@@ -1,0 +1,28 @@
+/** @jsxImportSource @emotion/react */
+import {Input} from "@consus/react-ui-v2";
+import {FormControlProps, formControlPropTypes} from "../formControl.props";
+import {FormControlWrapper} from "../form-control-wrapper/FormControlWrapper";
+
+export const FormInput = ({
+                              name,
+                              className = "",
+                              label,
+                              ...props
+                          }: FormControlProps) => {
+    return (
+        <FormControlWrapper name={name} label={label} className={className}>
+            {({form, field}: any) => (
+                <Input className={'form-input-control'}
+                       onTextChange={form.handleChange(name)}
+                       onBlur={form.handleBlur(name)}
+                       value={field.value}
+                       {...props}/>
+            )}
+        </FormControlWrapper>
+    )
+};
+
+FormInput.propTypes = {
+    ...formControlPropTypes,
+};
+
