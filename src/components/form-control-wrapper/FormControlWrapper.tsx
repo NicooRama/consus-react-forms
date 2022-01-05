@@ -22,8 +22,6 @@ export const FormControlWrapper = ({
         {label && <label className={'form-label'}>{label}</label>}
         <Field name={name}>
             {({field, form}: any) => {
-                console.log(field, form)
-
                 return  (
                     <div>
                         {
