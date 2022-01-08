@@ -14,17 +14,17 @@ const styles = (theme: ConsusTheme) => ({
     }
 });
 
-export type FormArrayButton = ({className}: {className: string}) => ReactElement
+export type FormArrayButton = ({className}: { className: string }) => ReactElement
 
 export interface FormArrayProps {
     name: string,
     children: ({
-        value,
-        index,
-        name,
-        AddButton,
-        RemoveButton,
-    }: {
+                   value,
+                   index,
+                   name,
+                   AddButton,
+                   RemoveButton,
+               }: {
         value: any,
         index: number,
         name: string,
@@ -85,7 +85,12 @@ export const FormArray = ({
                         ))
                     }
                 </div>
-                <PlusButton className={'new-element-button'} onClick={() => push(onNewElement())}/>
+                {/** @ts-ignore **/}
+                <PlusButton type={'button'} className={'new-element-button'} onClick={(e: any) => {
+                    e.stopPropagation();
+                    push(onNewElement())
+                }
+                }/>
             </div>
         }}/>
 };

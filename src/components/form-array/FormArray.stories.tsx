@@ -5,7 +5,6 @@ import {ComponentStory, ComponentMeta} from '@storybook/react';
 import {FormArray, FormArrayProps} from './FormArray';
 import {parseArgs} from "../../utils/storybook.utils";
 import {FormikDecorator} from "../../utils/storybook.utils";
-import {FormInput} from "../form-input/FormInput";
 import {FormArrayRow} from "./FormArrayRow";
 
 export default {

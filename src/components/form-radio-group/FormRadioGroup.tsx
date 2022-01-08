@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import {CheckOptionsSelector, RadioButtonGroup} from "@consus/react-ui-v2";
+import {RadioButtonGroup} from "@consus/react-ui-v2";
 import {FormControlWrapper} from "../form-control-wrapper/FormControlWrapper";
 import {ConsusTheme} from "@consus/react-ui-v2/lib/styles/theme.interface";
 import {FormControlProps} from "../formControl.props";
