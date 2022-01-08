@@ -9,9 +9,9 @@ export interface FormSelectProps extends FormControlProps {
 }
 
 export const FormSelect = ({name, label, options, className = "", ...props}: FormSelectProps) => {
-    return (<FormControlWrapper name={name} label={label}>
+    return (<FormControlWrapper name={name} label={label} className={className}>
         {({form, field}: any) => (
-            <Select className={'form-input-control'}
+            <Select className={`form-input-control`}
                     items={options}
                     onChange={(selectedValue) => {
                         form.setFieldValue(name, selectedValue);
