@@ -10,7 +10,6 @@ const styles = (theme: ConsusTheme) => ({});
 
 export interface FormControlWrapperProps extends FormControlProps {
     children: any,
-    fast?: boolean,
 }
 
 export const FormControlWrapper = ({

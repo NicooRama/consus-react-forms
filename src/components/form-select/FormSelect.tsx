@@ -8,8 +8,8 @@ export interface FormSelectProps extends FormControlProps {
     options: any[],
 }
 
-export const FormSelect = ({name, label, options, className = "", ...props}: FormSelectProps) => {
-    return (<FormControlWrapper name={name} label={label} className={className}>
+export const FormSelect = ({name, label, fast, options, className = "", ...props}: FormSelectProps) => {
+    return (<FormControlWrapper name={name} label={label} className={className} fast={fast}>
         {({form, field}: any) => (
             <Select className={`form-input-control`}
                     items={options}

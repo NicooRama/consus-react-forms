@@ -19,7 +19,7 @@ const styles = (theme: ConsusTheme) => ({
     },
 
     '.form-array-input': {
-      width: '100%',
+        width: '100%',
     }
 });
 
@@ -30,6 +30,7 @@ export interface FormArrayRowProps {
     RemoveButton: FormArrayButton,
     placeholder?: string,
     className?: string,
+    fast?: boolean,
 }
 
 export const FormArrayRow = ({
@@ -38,12 +39,14 @@ export const FormArrayRow = ({
                                  AddButton,
                                  RemoveButton,
                                  placeholder = 'Valor',
-                                 className = ""
+                                 className = "",
+                                 fast = true,
                              }: FormArrayRowProps) => {
     return (<div css={styles} key={index} className={`form-array-row ${className}`}>
         <FormInput name={name}
                    className={'form-array-input'}
-                   // @ts-ignore
+                   fast={fast}
+            // @ts-ignore
                    placeholder={`${placeholder} ${index + 1}`}/>
         <AddButton className={'form-array-add-button'}/>
         <RemoveButton className={'form-array-remove-button'}/>
@@ -55,5 +58,6 @@ FormArrayRow.propTypes = {
     index: PropTypes.number.isRequired,
     AddButton: PropTypes.func.isRequired,
     RemoveButton: PropTypes.func.isRequired,
+    fast: PropTypes.bool,
     className: PropTypes.string,
 };

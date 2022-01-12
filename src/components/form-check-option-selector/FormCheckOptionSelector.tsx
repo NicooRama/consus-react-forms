@@ -18,13 +18,14 @@ export const FormCheckOptionSelector = ({
                                             options,
                                             onChange,
                                             className = "",
+                                            fast,
                                             ...props
                                         }: FormCheckOptionSelectorProps) => {
     const handleChange = (setFieldValue: any) => ((selecteds: any) => {
         setFieldValue(name, selecteds)
     });
 
-    return (<FormControlWrapper name={name} label={label}>
+    return (<FormControlWrapper name={name} label={label} fast={fast}>
             {({form, field}: any) => (
                 <CheckOptionsSelector options={options}
                                       onChange={onChange || handleChange(form.setFieldValue)}

@@ -8,10 +8,11 @@ export const FormInput = ({
                               name,
                               className = "",
                               label,
+                              fast,
                               ...props
                           }: FormControlProps) => {
     return (
-        <FormControlWrapper name={name} label={label} className={className}>
+        <FormControlWrapper name={name} label={label} className={className} fast={fast}>
             {({form, field}: any) => (
                 <Input className={'form-input-control'}
                        onTextChange={form.handleChange(name)}

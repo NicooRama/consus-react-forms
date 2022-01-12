@@ -12,8 +12,8 @@ export interface FormRadioGroupProps extends FormControlProps {
     options: any[],
 }
 
-export const FormRadioGroup = ({name, label, options, className = "", ...props}: FormRadioGroupProps) => {
-    return (<FormControlWrapper name={name} label={label} className={className}>
+export const FormRadioGroup = ({name, label, options, className = "", fast, ...props}: FormRadioGroupProps) => {
+    return (<FormControlWrapper name={name} label={label} className={className} fast={fast}>
         {({form, field}: any) => (
             <RadioButtonGroup options={options}
                                   onCheck={(option) => form.setFieldValue(name, option)}

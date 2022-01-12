@@ -27,6 +27,7 @@ export const FormTypeahead = ({
     options,
                                   autocomplete = false,
                                   render,
+    fast,
                                   ...props
                               }: FormTypeaheadProps) => {
     const handleChange = (setFieldValue: (name: string, value: any) => void) => (selected: any) => {
@@ -50,7 +51,7 @@ export const FormTypeahead = ({
     }
 
     return (
-        <FormControlWrapper name={name} label={label} className={className}>
+        <FormControlWrapper name={name} label={label} className={className} fast={fast}>
             {({form, field}: any) => (
                 <Typeahead className={'form-input-control'}
                            id={name}
