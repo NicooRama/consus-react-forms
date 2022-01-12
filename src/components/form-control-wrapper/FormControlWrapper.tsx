@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import {Body, ConsusTheme, Input} from "@consus/react-ui-v2";
-import {Field, getIn} from "formik";
+import {FastField, Field, getIn} from "formik";
 import {showFormErrors} from "../../utils/form.utils";
 import {FormControlProps, formControlPropTypes} from "../formControl.props";
 
@@ -10,6 +10,7 @@ const styles = (theme: ConsusTheme) => ({});
 
 export interface FormControlWrapperProps extends FormControlProps {
     children: any,
+    fast?: boolean,
 }
 
 export const FormControlWrapper = ({
@@ -17,12 +18,15 @@ export const FormControlWrapper = ({
                                        name,
                                        className = "",
                                        children,
+                                       fast = false,
                                    }: FormControlWrapperProps) => {
+    const FormikField = fast ? FastField : Field;
+
     return (<div css={styles} className={className}>
         {label && <label className={'form-label'}>{label}</label>}
-        <Field name={name}>
+        <FormikField name={name}>
             {({field, form}: any) => {
-                return  (
+                return (
                     <div>
                         {
                             children({form, field})
@@ -34,11 +38,12 @@ export const FormControlWrapper = ({
                     </div>
                 )
             }}
-        </Field>
+        </FormikField>
     </div>)
 };
 
 FormControlWrapper.propTypes = {
     ...formControlPropTypes,
+    fast: PropTypes.bool,
     children: PropTypes.any.isRequired,
 };

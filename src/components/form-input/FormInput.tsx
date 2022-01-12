@@ -3,6 +3,7 @@ import {Input} from "@consus/react-ui-v2";
 import {FormControlProps, formControlPropTypes} from "../formControl.props";
 import {FormControlWrapper} from "../form-control-wrapper/FormControlWrapper";
 
+//TODO: add custom on change handler
 export const FormInput = ({
                               name,
                               className = "",
