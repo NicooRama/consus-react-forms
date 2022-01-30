@@ -4,6 +4,7 @@ export interface FormControlProps {
     label?: string | any;
     className?: string;
     fast?: boolean;
+    [props: string]: any;
 }
 export declare const formControlPropTypes: {
     name: PropTypes.Validator<string>;
