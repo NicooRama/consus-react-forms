@@ -10,6 +10,7 @@ const styles = (theme: ConsusTheme) => ({});
 export interface FormCheckOptionSelectorProps extends FormControlProps {
     options: any[],
     onChange: () => void,
+    [props: string]: any;
 }
 
 export const FormCheckOptionSelector = ({

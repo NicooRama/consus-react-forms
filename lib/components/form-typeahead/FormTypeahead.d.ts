@@ -9,10 +9,11 @@ export interface FormTypeaheadProps extends FormControlProps, ReactTypeaheadProp
     render: any;
 }
 export declare const FormTypeahead: {
-    ({ name, label, className, handleOnInputChange, onSelect, multiple, options, autocomplete, render, ...props }: FormTypeaheadProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ name, label, className, handleOnInputChange, onSelect, multiple, options, autocomplete, render, fast, ...props }: FormTypeaheadProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         name: PropTypes.Validator<string>;
         label: PropTypes.Requireable<string>;
         className: PropTypes.Requireable<string>;
+        fast: PropTypes.Requireable<boolean>;
     };
 };

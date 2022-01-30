@@ -5,7 +5,7 @@ export interface FormCheckOptionSelectorProps extends FormControlProps {
     onChange: () => void;
 }
 export declare const FormCheckOptionSelector: {
-    ({ name, label, options, onChange, className, ...props }: FormCheckOptionSelectorProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ name, label, options, onChange, className, fast, ...props }: FormCheckOptionSelectorProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         className: PropTypes.Requireable<string>;
     };
