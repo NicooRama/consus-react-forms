@@ -18,6 +18,7 @@ export const FormInput = ({
                        onTextChange={form.handleChange(name)}
                        onBlur={form.handleBlur(name)}
                        value={field.value}
+                       name={name}
                        {...props}/>
             )}
         </FormControlWrapper>
