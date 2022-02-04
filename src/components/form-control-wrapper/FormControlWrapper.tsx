@@ -22,7 +22,7 @@ export const FormControlWrapper = ({
     const FormikField = fast ? FastField : Field;
 
     return (<div css={styles} className={className}>
-        {label && <label className={'form-label'}>{label}</label>}
+        {label && <label htmlFor={name} className={'form-label'}>{label}</label>}
         <FormikField name={name}>
             {({field, form}: any) => {
                 return (
