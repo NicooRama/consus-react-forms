@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import {Body, ConsusTheme, Input} from "@consus/react-ui-v2";
+import {Text, ConsusTheme} from "@consus/react-ui-v2";
 import {FastField, Field, getIn} from "formik";
 import {showFormErrors} from "../../utils/form.utils";
 import {FormControlProps, formControlPropTypes} from "../formControl.props";
@@ -32,7 +32,7 @@ export const FormControlWrapper = ({
                         }
                         {
                             showFormErrors(form.touched, form.errors, form.submitCount, name) &&
-                            <Body className={'error-message'} size={'md'}>{getIn(form.errors, name)}</Body>
+                            <Text className={'error-message'} size={'xs'}>{getIn(form.errors, name)}</Text>
                         }
                     </div>
                 )
