@@ -9,13 +9,19 @@ export const FormInput = ({
                               className = "",
                               label,
                               fast,
+                              changeHandler = (value: string) => value,
                               ...props
                           }: FormControlProps) => {
+    const onTextChange = (formHandleChange: any) => (value: string) => {
+        const decoratedValue = changeHandler(value);
+        formHandleChange(decoratedValue);
+    }
+
     return (
         <FormControlWrapper name={name} label={label} className={className} fast={fast}>
             {({form, field}: any) => (
                 <Input className={'form-input-control'}
-                       onTextChange={form.handleChange(name)}
+                       onTextChange={onTextChange(form.handleChange(name))}
                        onBlur={form.handleBlur(name)}
                        value={field.value}
                        name={name}
