@@ -6,6 +6,7 @@ import {ConsusTheme} from "@consus/react-ui-v2/lib/styles/theme.interface";
 export const testTheme: ConsusTheme = {
     colors: {
         strong: "#ff5e00",
+        tag: "#818181",
         primary: "#ff9500",
         secondary: "#ffa200",
         error: '#ec2900',
