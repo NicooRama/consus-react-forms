@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { FormControlProps } from "../formControl.props";
 export interface FormCheckOptionSelectorProps extends FormControlProps {
     options: any[];
-    onChange: () => void;
+    onChange?: () => void;
     [props: string]: any;
 }
 export declare const FormCheckOptionSelector: {
