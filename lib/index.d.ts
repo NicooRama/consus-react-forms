@@ -3,6 +3,7 @@ export { FormArrayRow } from './components/form-array/FormArrayRow';
 export { FormCheckOptionSelector } from './components/form-check-option-selector/FormCheckOptionSelector';
 export { FormControlWrapper } from './components/form-control-wrapper/FormControlWrapper';
 export { FormInput } from './components/form-input/FormInput';
+export { FormTextArea } from './components/form-text-area/FormTextArea';
 export { FormRadioGroup } from './components/form-radio-group/FormRadioGroup';
 export { FormSelect } from './components/form-select/FormSelect';
 export { FormTypeahead } from './components/form-typeahead/FormTypeahead';
