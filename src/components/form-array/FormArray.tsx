@@ -46,10 +46,10 @@ export const FormArray = ({
         <IconButton
             className={className}
             circle
-            color="error"
+            color="error.normal"
             icon={faTrashAlt}
             onClick={onClick}
-            variant="reversed"
+            variant="secondary"
         />
     )
 
@@ -57,10 +57,10 @@ export const FormArray = ({
         <IconButton
             className={className}
             circle
-            color="success"
+            color="success.dark"
             icon={faPlus}
             onClick={onClick}
-            variant="reversed"
+            variant="secondary"
         />
     )
 

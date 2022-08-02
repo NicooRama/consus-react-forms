@@ -7,7 +7,7 @@ import {ConsusTheme} from "@consus/react-ui-v2";
 
 export const formControlStyles = (theme: ConsusTheme) =>({
     'p.error-message': {
-        color: theme.colors.error,
+        color: theme.colors.error.normal,
         marginTop: theme.spacing.xxs,
     },
 
