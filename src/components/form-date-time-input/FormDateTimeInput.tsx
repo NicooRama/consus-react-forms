@@ -25,6 +25,10 @@ const Container = styled.div`
   gap: ${({theme}: any) => theme.spacing.xs}px;
   flex-direction: row;
 
+  .react-datepicker-wrapper {
+    min-width: 113px;
+  }
+  
   ${mobileMediaQuery} {
     flex-direction: column;
   }
