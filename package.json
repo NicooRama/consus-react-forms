@@ -8,7 +8,7 @@
   "private": false,
   "dependencies": {
     "@consus/js-utils": "^1.2.1",
-    "@consus/react-ui-v2": "^2.0.0",
+    "@consus/react-ui-v2": "^2.0.13",
     "@fortawesome/fontawesome-svg-core": "^1.2.36",
     "@fortawesome/free-brands-svg-icons": "^5.15.4",
     "@fortawesome/free-regular-svg-icons": "^5.15.4",
@@ -43,7 +43,7 @@
     "unsafe:publish": "git add . && git commit -m \"publishing new version\" && npm version patch && git push origin master && npm publish",
     "prepare": "npm run build",
     "build": "npm run build:esm",
-    "build:esm": "npm run clean && tsc",
+    "build:esm": "npm run clean && tsc --build tsconfig.build.json",
     "build:cjs": "npm run clean && tsc --module commonjs --outDir lib",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
@@ -88,10 +88,9 @@
     ]
   },
   "devDependencies": {
-    "formik": "^2.2.9",
     "@emotion/jest": "^11.6.0",
     "@emotion/react": "^11.7.0",
-    "@react-theming/storybook-addon": "^1.1.3",
+    "@react-theming/storybook-addon": "^1.1.7",
     "@storybook/addon-actions": "^6.4.9",
     "@storybook/addon-essentials": "^6.4.9",
     "@storybook/addon-links": "^6.4.9",
@@ -107,6 +106,7 @@
     "@types/react-dom": "^17.0.0",
     "@types/validator": "^13.7.1",
     "cross-env": "^7.0.3",
+    "formik": "^2.2.9",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
     "react-scripts": "^4.0.3",

@@ -9,7 +9,7 @@ import {FormControlProps} from "../formControl.props";
 export default {
     title: 'FormInput',
     component: FormInput,
-    decorators: [ FormikDecorator ],
+    decorators: [ FormikDecorator() ],
 } as ComponentMeta<typeof FormInput>;
 
 const Template: ComponentStory<typeof FormInput> = (args: FormControlProps) => (

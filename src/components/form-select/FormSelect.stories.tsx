@@ -9,7 +9,7 @@ export default {
     title: 'FormSelect',
     component: FormSelect,
     decorators: [
-        FormikDecorator
+        FormikDecorator()
     ]
 } as ComponentMeta<typeof FormSelect>;
 

@@ -15,6 +15,10 @@ export {FormSelect} from './components/form-select/FormSelect';
 
 export {FormTypeahead} from './components/form-typeahead/FormTypeahead';
 
+export {FormDateTimeInput} from './components/form-date-time-input/FormDateTimeInput';
+
+export {FormErrorMessage} from './components/form-error-message/FormErrorMessage';
+
 export {ConsusFormGlobalStyles} from './components/ConsusFormGlobalStyles';
 
 export type {FormControlProps} from './components/formControl.props';

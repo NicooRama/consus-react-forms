@@ -10,7 +10,7 @@ import {FormArrayRow} from "./FormArrayRow";
 export default {
     title: 'FormArray',
     component: FormArray,
-    decorators: [FormikDecorator]
+    decorators: [FormikDecorator()]
 } as ComponentMeta<typeof FormArray>;
 
 const Template: ComponentStory<typeof FormArray> = (args: FormArrayProps) => (

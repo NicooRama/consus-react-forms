@@ -9,7 +9,7 @@ export default {
     title: 'FormCheckOptionSelector',
     component: FormCheckOptionSelector,
     decorators: [
-        FormikDecorator
+        FormikDecorator()
     ]
 } as ComponentMeta<typeof FormCheckOptionSelector>;
 

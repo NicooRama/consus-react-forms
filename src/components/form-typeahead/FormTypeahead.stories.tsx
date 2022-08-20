@@ -8,7 +8,7 @@ import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 export default {
     title: 'FormTypeahead',
     component: FormTypeahead,
-    decorators: [FormikDecorator]
+    decorators: [FormikDecorator()]
 } as ComponentMeta<typeof FormTypeahead>;
 
 const Template: ComponentStory<typeof FormTypeahead> = (args: FormTypeaheadProps) => (

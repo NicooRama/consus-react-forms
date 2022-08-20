@@ -9,7 +9,7 @@ import {FormControlProps} from "../formControl.props";
 export default {
     title: 'FormTextArea',
     component: FormTextArea,
-    decorators: [ FormikDecorator ],
+    decorators: [ FormikDecorator() ],
 } as ComponentMeta<typeof FormTextArea>;
 
 const Template: ComponentStory<typeof FormTextArea> = (args: FormControlProps) => (

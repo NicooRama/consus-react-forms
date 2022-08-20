@@ -55,16 +55,22 @@ const handleSubmit = (values: any) => {
     console.log(values);
 }
 
-export const FormikDecorator = (Story: any) => (
+export const styledComponentDecorator = (Story) => <Story />;
+
+export const FormikDecorator = ({
+                                    schema = {
+                                        test: Yup.string().required("Ingrese un nombre"),
+                                        multiTest: Yup.array(),
+                                    } as any,
+                                    extraValues = {} as any
+                                } = {}) => (Story: any) => (
     <Formik
         initialValues={{
             test: '',
             multiTest: [],
+            ...extraValues,
         }}
-        validationSchema={Yup.object().shape({
-            test: Yup.string().required("Ingrese un nombre"),
-            multiTest: Yup.array(),
-        })}
+        validationSchema={Yup.object().shape(schema)}
         enableReinitialize={true}
         onSubmit={handleSubmit}
     >
@@ -75,7 +81,7 @@ export const FormikDecorator = (Story: any) => (
               errors
           }) => (
             <Form>
-                <div style={{display: 'grid', gridGap: 16}}>
+                <div style={{display: 'flex', gap: 16, flexDirection: 'column', flexWrap: 'wrap'}}>
                     <Story />
                     {/** @ts-ignore **/}
                     <Button type={'submit'} onClick={handleSubmit}>Aceptar</Button>

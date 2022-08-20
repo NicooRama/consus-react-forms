@@ -8,7 +8,7 @@ import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 export default {
     title: 'FormRadioGroup',
     component: FormRadioGroup,
-    decorators: [FormikDecorator]
+    decorators: [FormikDecorator()]
 } as ComponentMeta<typeof FormRadioGroup>;
 
 const Template: ComponentStory<typeof FormRadioGroup> = (args: FormRadioGroupProps) => (
