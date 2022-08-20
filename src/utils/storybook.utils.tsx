@@ -55,7 +55,7 @@ const handleSubmit = (values: any) => {
     console.log(values);
 }
 
-export const styledComponentDecorator = (Story) => <Story />;
+export const styledComponentDecorator = (Story: any) => <Story />;
 
 export const FormikDecorator = ({
                                     schema = {

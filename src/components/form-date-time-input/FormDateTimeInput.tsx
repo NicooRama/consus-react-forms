@@ -38,8 +38,6 @@ const defaultTimeOptions: string[] = generateQuarters();
 
 const ErrorMessage = ({name, timeName}: {name: string, timeName?: string}) => {
     const {touched, errors, submitCount} = useFormikContext();
-    console.log(touched, submitCount);
-    console.log(showFormErrors(touched, errors, submitCount, name), showFormErrors(touched, errors, submitCount, timeName))
     if(showFormErrors(touched, errors, submitCount, name)) {
         return <FormErrorMessage>{getIn(errors, name)}</FormErrorMessage>
     }

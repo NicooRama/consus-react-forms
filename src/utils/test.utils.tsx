@@ -32,6 +32,8 @@ export const testTheme: ConsusTheme = {
         textButton: "white",
         calendarText: "#000",
 
+        body: gray.light,
+
         primary,
 
         success: {
