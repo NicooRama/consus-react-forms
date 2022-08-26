@@ -9,7 +9,9 @@ const styles = (theme: ConsusTheme) => ({});
 
 export interface FormCheckOptionSelectorProps extends FormControlProps {
     options: any[],
+    children?: any,
     onChange?: () => void,
+
     [props: string]: any;
 }
 
@@ -20,6 +22,7 @@ export const FormCheckOptionSelector = ({
                                             onChange,
                                             className = "",
                                             fast,
+                                            children,
                                             ...props
                                         }: FormCheckOptionSelectorProps) => {
     const handleChange = (setFieldValue: any) => ((selecteds: any) => {
@@ -32,7 +35,9 @@ export const FormCheckOptionSelector = ({
                                       onChange={onChange || handleChange(form.setFieldValue)}
                                       selecteds={field.value}
                                       {...props}
-                />
+                >
+                    {children}
+                </CheckOptionsSelector>
             )}
         </FormControlWrapper>
     )
