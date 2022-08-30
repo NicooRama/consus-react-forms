@@ -68,6 +68,7 @@ export const FormikDecorator = ({
         initialValues={{
             test: '',
             multiTest: [],
+            booleanTest: false,
             ...extraValues,
         }}
         validationSchema={Yup.object().shape(schema)}
