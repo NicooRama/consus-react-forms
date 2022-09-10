@@ -6,6 +6,7 @@ export {FormCheckOptionSelector} from './components/form-check-option-selector/F
 export {FormControlWrapper} from './components/form-control-wrapper/FormControlWrapper';
 
 export {FormInput} from './components/form-input/FormInput';
+export {FormInputFile} from './components/form-input-file/FormInputFile';
 
 export {FormCheckbox} from './components/form-checkbox/FormCheckbox';
 
