@@ -8,7 +8,7 @@ import {FormikDecorator} from "../../utils/storybook.utils";
 import {FormArrayRow} from "./FormArrayRow";
 
 export default {
-    title: 'FormArray',
+    title: 'miscellaneous/FormArray',
     component: FormArray,
     decorators: [FormikDecorator()]
 } as ComponentMeta<typeof FormArray>;

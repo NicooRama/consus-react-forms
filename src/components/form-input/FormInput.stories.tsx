@@ -7,7 +7,7 @@ import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 import {FormControlProps} from "../formControl.props";
 
 export default {
-    title: 'FormInput',
+    title: 'inputs/FormInput',
     component: FormInput,
     decorators: [ FormikDecorator() ],
 } as ComponentMeta<typeof FormInput>;

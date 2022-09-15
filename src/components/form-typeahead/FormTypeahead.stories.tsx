@@ -6,7 +6,7 @@ import {FormTypeahead, FormTypeaheadProps} from './FormTypeahead';
 import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 
 export default {
-    title: 'FormTypeahead',
+    title: 'inputs/FormTypeahead',
     component: FormTypeahead,
     decorators: [FormikDecorator()]
 } as ComponentMeta<typeof FormTypeahead>;

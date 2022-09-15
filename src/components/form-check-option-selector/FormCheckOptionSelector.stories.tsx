@@ -6,7 +6,7 @@ import {FormCheckOptionSelector, FormCheckOptionSelectorProps} from './FormCheck
 import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 
 export default {
-    title: 'FormCheckOptionSelector',
+    title: 'options/FormCheckOptionSelector',
     component: FormCheckOptionSelector,
     decorators: [
         FormikDecorator()

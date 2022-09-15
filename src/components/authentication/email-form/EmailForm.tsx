@@ -1,8 +1,9 @@
-import {Button, ConsusTheme, LoaderWrapper, Text, FormFrame} from "@consus/react-ui-v2"
+import {Button, ConsusTheme, LoaderWrapper, Text, FormFrame, fontAwesomeToIcon} from "@consus/react-ui-v2"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
 import { StandardValidations } from "../../../validations/standard.validations";
 import { FormInput } from "../../form-input/FormInput";
+import {faEnvelope} from "@fortawesome/free-regular-svg-icons";
 
 /** @jsxImportSource @emotion/react */
 const styles = (theme: ConsusTheme) => ({
@@ -14,19 +15,21 @@ const styles = (theme: ConsusTheme) => ({
     }
 })
 
-interface EmailFormProps {
-    onSubmit: (values: object) => Promise<void>;
-    icon: { path: string, viewBox: string };
-    messages: {
-        title: string;
-        mail: {
-            error: {
-                empty: string;
-            },
-            label: string;
+export interface EmailFormMessages {
+    title: string;
+    mail: {
+        error: {
+            empty: string;
         },
-        button: string
-    }
+        label: string;
+    },
+    button: string
+}
+
+export interface EmailFormProps {
+    onSubmit: (values: object) => Promise<void>;
+    icon?: { path: string, viewBox: string };
+    messages: EmailFormMessages
 }
 
 export const emailFormDefaultMessages = {
@@ -41,7 +44,7 @@ export const emailFormDefaultMessages = {
 }
 
 export const EmailForm = ({
-                              icon,
+                              icon = fontAwesomeToIcon(faEnvelope),
                               onSubmit,
                               messages = emailFormDefaultMessages,
                           }: EmailFormProps) => {

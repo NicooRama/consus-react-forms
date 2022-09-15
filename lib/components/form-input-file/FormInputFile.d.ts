@@ -4,7 +4,7 @@ export interface FormInputFileProps extends Omit<FormControlWrapperProps, 'child
     maxQuantity?: number;
     validator?: (files: File[]) => string | boolean;
     buttonProps?: object;
-    messages: {
+    messages?: {
         size: string;
         quantity: string;
     };

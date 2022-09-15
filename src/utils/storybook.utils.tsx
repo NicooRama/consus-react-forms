@@ -1,7 +1,14 @@
-import { Button } from "@consus/react-ui-v2";
+import {Button} from "@consus/react-ui-v2";
 import {Form, Formik} from "formik";
 import * as Yup from 'yup';
 import {FormikDebugPanel} from "./form.utils";
+import {BrowserRouter} from "react-router-dom";
+
+export const routerDecorator = (Story: any) => (
+    <BrowserRouter>
+        <Story/>
+    </BrowserRouter>
+)
 
 export const parseArgs = (args: any) => {
     const parsed: any = {...args};
@@ -27,7 +34,7 @@ export const makeControlForRender = (item: any, key: string) => (
     {
         options: Object.keys(item),
         defaultValue: key,
-        control: { type: 'select' },
+        control: {type: 'select'},
     }
 )
 
@@ -38,7 +45,7 @@ export const makeControlForObjectArray = (
     defaultValue: any = null,
 ) => {
     return {
-        options: range(0, items.length -1),
+        options: range(0, items.length - 1),
         mapping: items,
         control: {
             type,
@@ -55,14 +62,15 @@ const handleSubmit = (values: any) => {
     console.log(values);
 }
 
-export const styledComponentDecorator = (Story: any) => <Story />;
+export const styledComponentDecorator = (Story: any) => <Story/>;
 
 export const FormikDecorator = ({
                                     schema = {
                                         test: Yup.string().required("Ingrese un nombre"),
                                         multiTest: Yup.array(),
                                     } as any,
-                                    extraValues = {} as any
+                                    extraValues = {} as any,
+                                    showButton = true,
                                 } = {}) => (Story: any) => (
     <Formik
         initialValues={{
@@ -83,10 +91,10 @@ export const FormikDecorator = ({
           }) => (
             <Form>
                 <div style={{display: 'flex', gap: 16, flexDirection: 'column', flexWrap: 'wrap'}}>
-                    <Story />
+                    <Story/>
                     {/** @ts-ignore **/}
-                    <Button type={'submit'} onClick={handleSubmit}>Aceptar</Button>
-                    <FormikDebugPanel values={values} errors={errors} />
+                    {showButton && <Button type={'submit'} onClick={handleSubmit}>Aceptar</Button>}
+                    <FormikDebugPanel values={values} errors={errors}/>
                 </div>
             </Form>
         )}

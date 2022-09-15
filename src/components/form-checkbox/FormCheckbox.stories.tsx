@@ -7,7 +7,7 @@ import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 import {FormControlProps} from "../formControl.props";
 
 export default {
-    title: 'FormCheckbox',
+    title: 'options/FormCheckbox',
     component: FormCheckbox,
     decorators: [ FormikDecorator() ],
 } as ComponentMeta<typeof FormCheckbox>;

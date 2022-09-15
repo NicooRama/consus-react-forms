@@ -6,7 +6,7 @@ import {FormRadioGroup, FormRadioGroupProps} from './FormRadioGroup';
 import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 
 export default {
-    title: 'FormRadioGroup',
+    title: 'options/FormRadioGroup',
     component: FormRadioGroup,
     decorators: [FormikDecorator()]
 } as ComponentMeta<typeof FormRadioGroup>;

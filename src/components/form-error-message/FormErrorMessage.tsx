@@ -3,10 +3,10 @@ import {Text} from '@consus/react-ui-v2';
 
 /** @jsxImportSource @emotion/react */
 
-interface Props {
+export interface FormErrorMessageProps {
     children: string
 }
 
-export const FormErrorMessage = ({children}: Props) => {
+export const FormErrorMessage = ({children}: FormErrorMessageProps) => {
     return (<Text className={'error-message'} size={'xs'}>{children}</Text>)
 };

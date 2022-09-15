@@ -1458,10 +1458,10 @@
     "dateformat" "^3.0.3"
     "moment" "^2.24.0"
 
-"@consus/react-ui-v2@^2.0.34":
-  "integrity" "sha512-QzmyvcB7rvoRGVfdMz7kQQjD4LuTZijOiog/qYNlqP51ZpijnVFhLxrZa/ZTK7b7AdHjGE9ee/xH5jflbawqfg=="
-  "resolved" "https://registry.npmjs.org/@consus/react-ui-v2/-/react-ui-v2-2.0.34.tgz"
-  "version" "2.0.34"
+"@consus/react-ui-v2@^2.0.39":
+  "integrity" "sha512-dbmXaFNWIABSQd8ShPzYIDjhsKwoqpjS7iYhPRm9Sevql89oH8nnC/GCQToVDUgkWX076FSaMvoG1CHRQrot0w=="
+  "resolved" "https://registry.npmjs.org/@consus/react-ui-v2/-/react-ui-v2-2.0.39.tgz"
+  "version" "2.0.39"
   dependencies:
     "@consus/js-utils" "^1.2.4"
     "@emotion/styled" "^11.8.1"
@@ -3506,6 +3506,11 @@
   dependencies:
     "@types/unist" "*"
 
+"@types/history@^4.7.11":
+  "integrity" "sha512-qjDJRrmvBMiTx+jyLxvLfJU7UznFuokDv4f3WRuriHKERccVpFU+8XMQUAbDzoiJCsmexxRExQeMwwCdamSKDA=="
+  "resolved" "https://registry.npmjs.org/@types/history/-/history-4.7.11.tgz"
+  "version" "4.7.11"
+
 "@types/html-minifier-terser@^5.0.0":
   "integrity" "sha512-h4lTMgMJctJybDp8CQrxTUiiYmedihHWkjnF/8Pxseu2S6Nlfcy8kwboQ8yejh456rP2yWoEVm1sS/FVsfM48w=="
   "resolved" "https://registry.npmjs.org/@types/html-minifier-terser/-/html-minifier-terser-5.1.2.tgz"
@@ -3672,6 +3677,23 @@
   "resolved" "https://registry.npmjs.org/@types/react-dom/-/react-dom-17.0.11.tgz"
   "version" "17.0.11"
   dependencies:
+    "@types/react" "*"
+
+"@types/react-router-dom@^5.3.3":
+  "integrity" "sha512-kpqnYK4wcdm5UaWI3fLcELopqLrHgLqNsdpHauzlQktfkHL3npOSwtj1Uz9oKBAzs7lFtVkV8j83voAz2D8fhw=="
+  "resolved" "https://registry.npmjs.org/@types/react-router-dom/-/react-router-dom-5.3.3.tgz"
+  "version" "5.3.3"
+  dependencies:
+    "@types/history" "^4.7.11"
+    "@types/react" "*"
+    "@types/react-router" "*"
+
+"@types/react-router@*":
+  "integrity" "sha512-Fv/5kb2STAEMT3wHzdKQK2z8xKq38EDIGVrutYLmQVVLe+4orDFquU52hQrULnEHinMKv9FSA6lf9+uNT1ITtA=="
+  "resolved" "https://registry.npmjs.org/@types/react-router/-/react-router-5.1.19.tgz"
+  "version" "5.1.19"
+  dependencies:
+    "@types/history" "^4.7.11"
     "@types/react" "*"
 
 "@types/react-syntax-highlighter@11.0.5":

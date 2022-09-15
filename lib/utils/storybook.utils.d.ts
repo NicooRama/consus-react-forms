@@ -1,3 +1,4 @@
+export declare const routerDecorator: (Story: any) => import("@emotion/react/jsx-runtime").JSX.Element;
 export declare const parseArgs: (args: any) => any;
 export declare const makeControlForRender: (item: any, key: string) => {
     options: string[];
@@ -16,7 +17,8 @@ export declare const makeControlForObjectArray: (items: any[], key: string, type
     defaultValue: any;
 };
 export declare const styledComponentDecorator: (Story: any) => import("@emotion/react/jsx-runtime").JSX.Element;
-export declare const FormikDecorator: ({ schema, extraValues }?: {
+export declare const FormikDecorator: ({ schema, extraValues, showButton, }?: {
     schema?: any;
     extraValues?: any;
+    showButton?: boolean | undefined;
 }) => (Story: any) => import("@emotion/react/jsx-runtime").JSX.Element;

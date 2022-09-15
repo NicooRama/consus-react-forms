@@ -7,7 +7,7 @@ import {FormikDecorator, parseArgs, styledComponentDecorator} from "../../utils/
 import {useTheme} from '@emotion/react';
 
 export default {
-    title: 'FormInputFile',
+    title: 'inputs/FormInputFile',
     component: FormInputFile,
     decorators: [FormikDecorator(), styledComponentDecorator],
 } as ComponentMeta<typeof FormInputFile>;

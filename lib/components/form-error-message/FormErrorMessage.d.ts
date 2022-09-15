@@ -1,5 +1,4 @@
-interface Props {
+export interface FormErrorMessageProps {
     children: string;
 }
-export declare const FormErrorMessage: ({ children }: Props) => import("@emotion/react/jsx-runtime").JSX.Element;
-export {};
+export declare const FormErrorMessage: ({ children }: FormErrorMessageProps) => import("@emotion/react/jsx-runtime").JSX.Element;

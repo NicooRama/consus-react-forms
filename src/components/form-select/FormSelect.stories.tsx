@@ -6,7 +6,7 @@ import {FormSelect, FormSelectProps} from './FormSelect';
 import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
 
 export default {
-    title: 'FormSelect',
+    title: 'options/FormSelect',
     component: FormSelect,
     decorators: [
         FormikDecorator()

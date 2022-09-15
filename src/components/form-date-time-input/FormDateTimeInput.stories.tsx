@@ -10,7 +10,7 @@ import * as Yup from 'yup';
 /** @jsxImportSource @emotion/react */
 
 export default {
-    title: 'FormDateTimeInput',
+    title: 'inputs/FormDateTimeInput',
     component: FormDateTimeInput,
     decorators: [styledComponentDecorator, FormikDecorator(
         {
