@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 export interface ActivationEmailSentPageProps {
-    title: string;
+    title?: string;
     message: string;
     className?: string;
 }

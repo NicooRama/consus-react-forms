@@ -5,9 +5,9 @@ import {ResultMessage} from "@consus/react-ui-v2";
 
 export interface ChangePasswordSuccessPageProps {
     onLoginClick: () => void;
-    title: string;
+    title?: string;
     message: string;
-    buttonText: string;
+    buttonText?: string;
     className?: string;
 }
 
