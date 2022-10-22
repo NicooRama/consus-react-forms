@@ -41,7 +41,7 @@ const styles = (theme: ConsusTheme) => ({
 
 export interface SignInFormProps {
     onSubmit: (values: object) => Promise<void>;
-    messages: {
+    messages?: {
         title: string;
         username: {
             label: string;

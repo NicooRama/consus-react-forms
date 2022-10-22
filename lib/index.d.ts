@@ -4,6 +4,7 @@ export { FormCheckOptionSelector } from './components/form-check-option-selector
 export { FormControlWrapper } from './components/form-control-wrapper/FormControlWrapper';
 export { FormInput } from './components/form-input/FormInput';
 export { FormInputFile } from './components/form-input-file/FormInputFile';
+export { FormRichInput } from './components/form-rich-input/FormRichInput';
 export { FormCheckbox } from './components/form-checkbox/FormCheckbox';
 export { FormTextArea } from './components/form-text-area/FormTextArea';
 export { FormRadioGroup } from './components/form-radio-group/FormRadioGroup';
