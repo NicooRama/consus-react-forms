@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 export interface ChangePasswordSuccessPageProps {
     onLoginClick: () => void;
-    title: string;
+    title?: string;
     message: string;
-    buttonText: string;
+    buttonText?: string;
     className?: string;
 }
 export declare const ChangePasswordSuccessPage: {

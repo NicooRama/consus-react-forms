@@ -19,7 +19,7 @@ export default {
                 time: Yup.string().required("Selecciona un horario"),
             },
             extraValues: {
-                date: '',
+                date: new Date(),
                 time: '',
             }
         }
@@ -34,7 +34,7 @@ const Template: ComponentStory<typeof FormDateTimeInput> = (args: FormDateTimeIn
 export const Primary = Template.bind({});
 
 Primary.args = {
-    name: 'test',
+    name: 'date',
     timeName: 'time'
 };
 

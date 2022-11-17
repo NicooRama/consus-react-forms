@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 export interface PasswordFormProps {
     onSubmit: (values: object) => Promise<void>;
-    messages: {
+    messages?: {
         title: string;
         password: {
             error: {

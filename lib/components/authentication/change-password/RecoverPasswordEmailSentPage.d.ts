@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 export interface RecoverPasswordEmailSentPageProps {
-    title: string;
+    title?: string;
     message: string;
     className?: string;
 }
