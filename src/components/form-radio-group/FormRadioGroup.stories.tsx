@@ -17,6 +17,12 @@ const Template: ComponentStory<typeof FormRadioGroup> = (args: FormRadioGroupPro
 
 export const Primary = Template.bind({});
 
+Primary.argTypes = {
+    label: {
+        control: { type: 'text' }
+    }
+}
+
 Primary.args = {
     name: 'test',
     options: ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
