@@ -24,10 +24,10 @@ export const FormTypeahead = ({
                                   onSelect = () => {
                                   },
                                   multiple,
-    options,
+                                  options,
                                   autocomplete = false,
                                   render,
-    fast,
+                                  fast,
                                   ...props
                               }: FormTypeaheadProps) => {
     const handleChange = (setFieldValue: (name: string, value: any) => void) => (selected: any) => {
@@ -46,7 +46,7 @@ export const FormTypeahead = ({
     };
 
     const inputProps = props?.inputProps || {};
-    if(props?.inputProps) {
+    if (props?.inputProps) {
         (props as any).inputProps = undefined
     }
 

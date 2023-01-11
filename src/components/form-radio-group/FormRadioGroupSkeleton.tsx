@@ -13,7 +13,6 @@ export const ButtonContainer = styled.div`
       width: 100%;
     }
   }
-
 `
 
 export interface FormRadioGroupSkeletonProps {
