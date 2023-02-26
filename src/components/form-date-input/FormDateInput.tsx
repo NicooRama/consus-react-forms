@@ -5,7 +5,9 @@ import {FormControlWrapper} from "../form-control-wrapper/FormControlWrapper";
 
 export interface FormDateInputProps {
     name: string;
-    label: string;
+    label?: string | any,
+    className?: string,
+    fast?: boolean,
 
     [props: string]: any;
 }
@@ -13,9 +15,11 @@ export interface FormDateInputProps {
 export const FormDateInput = ({
                                   name = 'date',
                                   label,
+                                  fast,
+                                  className,
                                   ...props
                               }: FormDateInputProps) => {
-    return (<FormControlWrapper name={name} label={label}>
+    return (<FormControlWrapper name={name} label={label} fast={fast} className={className}>
         {({form, field}: any) => (
             <DatePicker selected={field.value}
                         dateFormat={"dd/MM/yyyy"}
