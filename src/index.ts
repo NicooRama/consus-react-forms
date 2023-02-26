@@ -19,6 +19,8 @@ export {FormSelect} from './components/form-select/FormSelect';
 
 export {FormTypeahead} from './components/form-typeahead/FormTypeahead';
 
+export {FormDateInput} from './components/form-date-input/FormDateInput';
+
 export {FormDateTimeInput} from './components/form-date-time-input/FormDateTimeInput';
 
 export {FormErrorMessage} from './components/form-error-message/FormErrorMessage';
