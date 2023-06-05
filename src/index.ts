@@ -58,3 +58,4 @@ export {FormInputSkeleton} from './components/form-input/FormInputSkeleton';
 export {FormRadioGroupSkeleton} from './components/form-radio-group/FormRadioGroupSkeleton';
 export {FormRadioGroupSkeleton as FormCheckGroupSkeleton} from './components/form-radio-group/FormRadioGroupSkeleton';
 export {FormRichInputSkeleton} from './components/form-rich-input/FormRichInputSkeleton';
+export {FormInputImage} from './components/form-input-image/FormInputImage';
