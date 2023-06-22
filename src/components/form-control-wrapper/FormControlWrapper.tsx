@@ -1,30 +1,25 @@
-import PropTypes from 'prop-types';
-import {Text, ConsusTheme} from "@consus/react-ui-v2";
+import React from "react"
 import {FastField, Field, getIn} from "formik";
-import {showFormErrors} from "../../utils/form.utils";
-import {FormControlProps, formControlPropTypes} from "../formControl.props";
+import {FormControlProps} from "../formControl.props";
 import {FormErrorMessage} from "../form-error-message/FormErrorMessage";
-
-/** @jsxImportSource @emotion/react */
-
-const styles = (theme: ConsusTheme) => ({});
+import { showFormErrors } from '../../utils/form.utils'
 
 export interface FormControlWrapperProps extends FormControlProps {
     children: any,
     errorMessage?: any;
 }
 
-export const FormControlWrapper = ({
+export const FormControlWrapper: React.FC<FormControlWrapperProps> = ({
                                        label,
                                        name,
                                        className = "",
                                        children,
                                        errorMessage: ErrorMessage,
                                        fast = false,
-                                   }: FormControlWrapperProps) => {
+                                   }) => {
     const FormikField = fast ? FastField : Field;
 
-    return (<div css={styles} className={className}>
+    return (<div className={className}>
         {label && <label htmlFor={name} className={'form-label'}>{label}</label>}
         <FormikField name={name}>
             {({field, form}: any) => {
@@ -43,10 +38,4 @@ export const FormControlWrapper = ({
             }}
         </FormikField>
     </div>)
-};
-
-FormControlWrapper.propTypes = {
-    ...formControlPropTypes,
-    fast: PropTypes.bool,
-    children: PropTypes.any.isRequired,
 };

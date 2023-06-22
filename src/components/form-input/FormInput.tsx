@@ -1,10 +1,10 @@
-/** @jsxImportSource @emotion/react */
-import {Input} from "@consus/react-ui-v2";
-import {FormControlProps, formControlPropTypes} from "../formControl.props";
+import React from "react"
+import {Input} from "@consus/react-ui";
+import {FormControlProps} from "../formControl.props";
 import {FormControlWrapper} from "../form-control-wrapper/FormControlWrapper";
 
 //TODO: add custom on change handler
-export const FormInput = ({
+export const FormInput: React.FC<FormControlProps> = ({
                               name,
                               className = "",
                               label,
@@ -30,8 +30,3 @@ export const FormInput = ({
         </FormControlWrapper>
     )
 };
-
-FormInput.propTypes = {
-    ...formControlPropTypes,
-};
-

@@ -1,32 +1,17 @@
-import React from 'react';
+import type {Meta, StoryObj} from '@storybook/react';
+import {FormErrorMessage} from './FormErrorMessage';
 
-import {ComponentStory, ComponentMeta} from '@storybook/react';
-
-import {FormErrorMessage, FormErrorMessageProps} from './FormErrorMessage';
-import {useTheme} from '@emotion/react';
-import {parseArgs, styledComponentDecorator} from "../../utils/storybook.utils";
-
-export default {
-    title: 'miscellaneous/FormErrorMessage',
+const meta: any = {
+    title: 'FormErrorMessage',
     component: FormErrorMessage,
-    decorators: [styledComponentDecorator],
-} as ComponentMeta<typeof FormErrorMessage>;
+    tags: ['autodocs'],
+} satisfies Meta<typeof FormErrorMessage>;
 
-const Template: ComponentStory<typeof FormErrorMessage> = (args: FormErrorMessageProps) => {
-    const theme = useTheme();
-    return <FormErrorMessage {...parseArgs(args)} theme={theme}/>
-}
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Primary = Template.bind({});
-
-Primary.args = {
-    children: 'An error message'
-};
-
-Primary.argTypes = {
-    theme: {
-        table: {
-            disable: true,
-        },
+export const Primary: Story = {
+    args: {
+        children: 'An error message'
     },
 };

@@ -1,12 +1,11 @@
 import React from 'react';
-import {Text} from '@consus/react-ui-v2';
+import {Text} from '@consus/react-ui';
 
-/** @jsxImportSource @emotion/react */
 
 export interface FormErrorMessageProps {
     children: string
 }
 
-export const FormErrorMessage = ({children}: FormErrorMessageProps) => {
+export const FormErrorMessage: React.FC<FormErrorMessageProps> = ({children}) => {
     return (<Text className={'error-message'} size={'xs'}>{children}</Text>)
 };

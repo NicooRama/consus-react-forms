@@ -1,29 +1,19 @@
-import React from 'react';
-
-import {ComponentStory, ComponentMeta} from '@storybook/react';
-
+import type {Meta, StoryObj} from '@storybook/react';
 import {FormInput} from './FormInput';
-import {FormikDecorator, parseArgs} from "../../utils/storybook.utils";
-import {FormControlProps} from "../formControl.props";
+import { FormikDecorator } from '../../storybook.utils'
 
-export default {
-    title: 'inputs/FormInput',
+const meta: any = {
+    title: 'FormInput',
     component: FormInput,
-    decorators: [ FormikDecorator() ],
-} as ComponentMeta<typeof FormInput>;
+    tags: ['autodocs'],
+    decorators: [FormikDecorator()],
+} satisfies Meta<typeof FormInput>;
 
-const Template: ComponentStory<typeof FormInput> = (args: FormControlProps) => (
-    <FormInput {...parseArgs(args)} />
-)
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Primary = Template.bind({});
-
-Primary.argTypes = {
-    label: {
-        control: { type: 'text' }
-    }
-}
-
-Primary.args = {
-    name: 'test'
+export const Primary: Story = {
+    args: {
+        name: 'test'
+    },
 };

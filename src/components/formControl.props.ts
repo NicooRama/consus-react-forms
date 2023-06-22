@@ -7,10 +7,3 @@ export interface FormControlProps {
     fast?: boolean,
     [props: string]: any;
 }
-
-export const formControlPropTypes = {
-    name: PropTypes.string.isRequired,
-    label: PropTypes.string,
-    className: PropTypes.string,
-    fast: PropTypes.bool,
-}
