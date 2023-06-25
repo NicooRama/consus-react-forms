@@ -1,11 +1,12 @@
-import type {Decorator, Preview} from "@storybook/react";
-import {ThemeProvider} from "styled-components";
+import type { Decorator, Preview } from '@storybook/react'
+import { ThemeProvider } from 'styled-components'
 import { theme } from '../src/utils/theme'
-import { ConsusGlobalStyles } from '@consus/react-ui';
+import { ConsusGlobalStyles } from '@consus/react-ui'
+import { ConsusFormGlobalStyles } from '../src/components/ConsusFormGlobalStyles'
 
 const preview: Preview = {
   parameters: {
-    actions: { argTypesRegex: "^on[A-Z].*" },
+    actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -13,13 +14,13 @@ const preview: Preview = {
       },
     },
   },
-};
+}
 
 const withTheme: Decorator = (StoryFn, context) => {
   return (
     <ThemeProvider theme={theme}>
-      <StoryFn/>
-      </ThemeProvider>
+      <StoryFn />
+    </ThemeProvider>
   )
 }
 
@@ -27,16 +28,17 @@ const withGlobalStyles: Decorator = (StoryFn, context) => {
   return (
     <div>
       <ThemeProvider theme={theme}>
-      <ConsusGlobalStyles />
+        <ConsusGlobalStyles />
+        <ConsusFormGlobalStyles />
       </ThemeProvider>
-      <StoryFn/>
-      </div>
+      <StoryFn />
+    </div>
   )
 }
 
 export const decorators = [
   withTheme,
-  withGlobalStyles
+  withGlobalStyles,
 ]
 
-export default preview;
+export default preview

@@ -18,15 +18,15 @@ export const FormInput: React.FC<FormControlProps> = ({
     }
 
     return (
-        <FormControlWrapper name={name} label={label} className={className} fast={fast}>
-            {({form, field}: any) => (
+        // <FormControlWrapper name={name} label={label} className={className} fast={fast}>
+        //     {({form, field}: any) => (
                 <Input className={'form-input-control'}
-                       onTextChange={onTextChange(form.handleChange(name))}
-                       onBlur={form.handleBlur(name)}
-                       value={field.value}
+                       // onTextChange={onTextChange(form.handleChange(name))}
+                       // onBlur={form.handleBlur(name)}
+                       // value={field.value}
                        name={name}
                        {...props}/>
-            )}
-        </FormControlWrapper>
+            // )}
+        // </FormControlWrapper>
     )
 };

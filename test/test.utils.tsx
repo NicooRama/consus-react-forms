@@ -1,7 +1,7 @@
 import {render as testingLibraryRender} from '@testing-library/react';
 import {theme} from "../src/utils/theme";
 import {ThemeProvider} from "styled-components";
-import {MemoryRouter} from 'react-router-dom'
+// import {MemoryRouter} from 'react-router-dom'
 
 const TestThemeProvider = ({children}: any) =>
     <ThemeProvider theme={theme}>
@@ -10,9 +10,9 @@ const TestThemeProvider = ({children}: any) =>
 
 export const RouterProvider = ({children}: any) => (
     <TestThemeProvider>
-        <MemoryRouter initialEntries={["/my/initial/route"]}>
+        {/*<MemoryRouter initialEntries={["/my/initial/route"]}>*/}
             {children}
-        </MemoryRouter>
+        {/*</MemoryRouter>*/}
     </TestThemeProvider>
 )
 

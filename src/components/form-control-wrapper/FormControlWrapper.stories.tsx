@@ -3,7 +3,7 @@ import {FormControlWrapper} from './FormControlWrapper';
 import { FormikDecorator } from '../../storybook.utils'
 
 const meta: any = {
-    title: 'FormControlWrapper',
+    title: 'Wrappers/FormControlWrapper',
     component: FormControlWrapper,
     tags: ['autodocs'],
     decorators: [FormikDecorator()],
@@ -14,6 +14,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
     args: {
-        children: () => <div></div>
+        children: () => <div></div>,
+        name: 'test'
     },
 };

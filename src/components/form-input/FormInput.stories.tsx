@@ -3,7 +3,7 @@ import {FormInput} from './FormInput';
 import { FormikDecorator } from '../../storybook.utils'
 
 const meta: any = {
-    title: 'FormInput',
+    title: 'Inputs/FormInput/FormInput',
     component: FormInput,
     tags: ['autodocs'],
     decorators: [FormikDecorator()],

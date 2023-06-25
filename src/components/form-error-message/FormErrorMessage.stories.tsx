@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {FormErrorMessage} from './FormErrorMessage';
 
 const meta: any = {
-    title: 'FormErrorMessage',
+    title: 'Commons/FormErrorMessage',
     component: FormErrorMessage,
     tags: ['autodocs'],
 } satisfies Meta<typeof FormErrorMessage>;
