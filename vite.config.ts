@@ -24,7 +24,9 @@ export default defineConfig((configEnv) => ({
       fileName: (format) => `consus-react-forms.${format}.js`,
     },
     rollupOptions: {
-      external: [...Object.keys(packageJson.peerDependencies)],
+      external: [
+        ...Object.keys(packageJson.peerDependencies)
+      ],
     },
   },
 }))

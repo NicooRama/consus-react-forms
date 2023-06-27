@@ -8,8 +8,9 @@ const StyledText = styled(Text)`
 
 export interface FormErrorMessageProps {
     children: string
+    [props: string]: any
 }
 
-export const FormErrorMessage: React.FC<FormErrorMessageProps> = ({children}) => {
-    return (<StyledText color={'error.normal'} size={'xs'}>{children}</StyledText>)
+export const FormErrorMessage: React.FC<FormErrorMessageProps> = ({children, ...props}) => {
+    return (<StyledText color={'error.normal'} size={'xs'} {...props}>{children}</StyledText>)
 };

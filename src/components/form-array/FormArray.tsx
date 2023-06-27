@@ -27,6 +27,7 @@ export interface FormArrayProps {
     name: string,
     AddButton: FormArrayButton,
     RemoveButton: FormArrayButton,
+    [props: string]: any,
   }) => ReactElement,
   className?: string,
   onNewElement: () => any,
@@ -36,9 +37,9 @@ export const FormArray: React.FC<FormArrayProps> = ({
                             name,
                             children,
                             onNewElement,
-                            className = ""
+                            className = "",
+                              ...props
                           }) => {
-
   const removeButton = (onClick: () => void) => ({className = ""}: any) => (
     <IconButton
       className={className}
@@ -64,7 +65,7 @@ export const FormArray: React.FC<FormArrayProps> = ({
   return <FieldArray name={name} render={
     ({move, swap, push, insert, unshift, pop, remove, form}) => {
       const values = getIn(form.values, name);
-      return <div className={className}>
+      return <div className={className} {...props}>
         <div>
           {
             values && values.map((value: any, index: number) => (

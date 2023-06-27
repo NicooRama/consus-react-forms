@@ -17,8 +17,11 @@ export const FormTextArea: React.FC<FormControlProps> = ({
     formHandleChange(decoratedValue);
   }
 
+  const dataTestId = props['data-testid'];
+  delete props['data-testid'];
+
   return (
-    <FormControlWrapper name={name} label={label} className={className} fast={fast}>
+    <FormControlWrapper name={name} label={label} className={className} fast={fast} data-testid={dataTestId}>
       {({form, field}: any) => (
         <Input className={'form-input-control'}
                onTextChange={onTextChange(form.handleChange(name))}

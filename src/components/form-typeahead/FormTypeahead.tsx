@@ -46,8 +46,11 @@ export const FormTypeahead: React.FC<FormTypeaheadProps> = ({
     (props as any).inputProps = undefined
   }
 
+  const dataTestId = props['data-testid'];
+  delete props['data-testid'];
+
   return (
-    <FormControlWrapper name={name} label={label} className={className} fast={fast}>
+    <FormControlWrapper name={name} label={label} className={className} fast={fast} data-testid={dataTestId}>
       {({form, field}: any) => (
         <Typeahead className={'form-input-control'}
                    id={name}

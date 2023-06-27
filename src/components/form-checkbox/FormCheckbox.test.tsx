@@ -1,10 +1,12 @@
-import {FormCheckbox} from "./FormCheckbox";
-import {render} from "../../../test/test.utils";
+import { FormCheckbox } from './FormCheckbox'
+import { renderWithFormik } from '../../../test/test.utils'
 
 describe('<FormCheckbox />', () => {
     it('renders <FormCheckbox /> successfully', () => {
-        const {getByTestId} = render(<FormCheckbox data-testid={'form-checkbox'}/>)
+        const {getByTestId} = renderWithFormik(<FormCheckbox data-testid={'form-checkbox'}
+                                                    name={'booleanTest'}
+                                                    label={'Value'}
+        />)
         expect(getByTestId('form-checkbox')).toBeInTheDocument();
     });
 });
-    

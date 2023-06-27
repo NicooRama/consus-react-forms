@@ -1,6 +1,6 @@
-import React from "react"
+import React from 'react'
 import { mobileMediaQuery } from '@consus/react-ui'
-import styled from 'styled-components';
+import styled from 'styled-components'
 import { getIn, useFormikContext } from 'formik'
 import { FormInput } from '../form-input/FormInput'
 import { FormInputFile } from '../form-input-file/FormInputFile'
@@ -39,23 +39,26 @@ export interface FormInputImageProps {
     name: string;
     label: string;
   },
-  maxSize: number;
+  maxSize?: number;
+
+  [props: string]: any;
 }
 
 export const FormInputImage: React.FC<FormInputImageProps> = ({
-                                 input = {
-                                   label: 'Url Imagen',
-                                   name: 'image.url',
-                                 },
-                                 file = {
-                                   label: 'Subir imagen',
-                                   name: 'image.file',
-                                 },
-                                 maxSize,
-                               }) => {
+                                                                input = {
+                                                                  label: 'Url Imagen',
+                                                                  name: 'image.url',
+                                                                },
+                                                                file = {
+                                                                  label: 'Subir imagen',
+                                                                  name: 'image.file',
+                                                                },
+                                                                maxSize,
+                                                                ...props
+                                                              }) => {
   const { values } = useFormikContext<any>()
 
-  return (<Container >
+  return (<Container {...props}>
     <FormInput label={input.label}
                name={input.name}
                disabled={!!getIn(values, file.name)}

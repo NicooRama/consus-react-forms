@@ -23,6 +23,7 @@ const Container = styled.div`
 `
 
 export interface FormArrayRowProps {
+  value: any;
   name: string,
   index: number,
   AddButton: FormArrayButton,
@@ -30,6 +31,7 @@ export interface FormArrayRowProps {
   placeholder?: string,
   className?: string,
   fast?: boolean,
+  [props: string]: any;
 }
 
 export const FormArrayRow: React.FC<FormArrayRowProps> = ({
@@ -40,14 +42,18 @@ export const FormArrayRow: React.FC<FormArrayRowProps> = ({
                                                             placeholder = 'Valor',
                                                             className = '',
                                                             fast = true,
+                                                            value,
                                                             ...props
                                                           }) => {
-  return (<Container key={index} className={`form-array-row ${className}`}>
+  const dataTestId = props['data-testid'];
+  delete props['data-testid'];
+  return (<Container key={index} className={`form-array-row ${className}`} data-testid={dataTestId}>
     <FormInput name={name}
                className={'form-array-input'}
                fast={fast}
       // @ts-ignore
                placeholder={`${placeholder} ${index + 1}`}
+               value={value}
                {...props}
     />
     <AddButton className={'form-array-add-button'} />

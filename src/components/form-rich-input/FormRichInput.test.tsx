@@ -1,10 +1,9 @@
 import {FormRichInput} from "./FormRichInput";
-import {render} from "../../../test/test.utils";
+import { render, renderWithFormik } from '../../../test/test.utils'
 
 describe('<FormRichInput />', () => {
     it('renders <FormRichInput /> successfully', () => {
-        const {getByTestId} = render(<FormRichInput data-testid={'form-rich-input'}/>)
+        const {getByTestId} = renderWithFormik(<FormRichInput data-testid={'form-rich-input'} name={'test'}/>)
         expect(getByTestId('form-rich-input')).toBeInTheDocument();
     });
 });
-    

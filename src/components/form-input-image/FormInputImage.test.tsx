@@ -1,10 +1,21 @@
 import {FormInputImage} from "./FormInputImage";
-import {render} from "../../../test/test.utils";
+import { render, renderWithFormik } from '../../../test/test.utils'
+import * as Yup from 'yup';
 
 describe('<FormInputImage />', () => {
     it('renders <FormInputImage /> successfully', () => {
-        const {getByTestId} = render(<FormInputImage data-testid={'form-input-image'}/>)
+        const {getByTestId} = renderWithFormik(<FormInputImage data-testid={'form-input-image'}/>, {
+            formikOptions: {
+                initialValues: {
+                    image: {
+                        url: '',
+                        file: null,
+                    }
+                },
+                validationSchema: Yup.object().shape({
+                }),
+            },
+        })
         expect(getByTestId('form-input-image')).toBeInTheDocument();
     });
 });
-    

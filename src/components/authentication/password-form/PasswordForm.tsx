@@ -31,7 +31,8 @@ export interface PasswordFormProps {
 
     },
     button: string
-  }
+  },
+  [props: string]: any;
 }
 
 export const passwordFormDefaultMessages = {
@@ -47,7 +48,7 @@ export const passwordFormDefaultMessages = {
   button: 'Guardar'
 }
 
-export const PasswordForm = ({name = 'password', onSubmit, messages = passwordFormDefaultMessages}: PasswordFormProps) => {
+export const PasswordForm: React.FC<PasswordFormProps> = ({name = 'password', onSubmit, messages = passwordFormDefaultMessages, ...props}) => {
   const handleSubmit = async (values: any, {setSubmitting}: any) => {
     try {
       await onSubmit(values);
@@ -69,7 +70,7 @@ export const PasswordForm = ({name = 'password', onSubmit, messages = passwordFo
         handleSubmit,
         isSubmitting,
       }) => (
-      <FormFrame icon={fontAwesomeToIcon(faLock)}>
+      <FormFrame icon={fontAwesomeToIcon(faLock)} {...props}>
         { /** @ts-ignore **/}
         <StyledForm>
           <Text size={'lg'} weight={'semiBold'} className={'form-title'}>{messages.title}</Text>

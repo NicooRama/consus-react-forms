@@ -1,10 +1,9 @@
 import {PasswordForm} from "./PasswordForm";
-import {render} from "../../../test/test.utils";
+import { renderWithRouter } from '../../../../test/test.utils'
 
 describe('<PasswordForm />', () => {
     it('renders <PasswordForm /> successfully', () => {
-        const {getByTestId} = render(<PasswordForm data-testid={'password-form'}/>)
+        const {getByTestId} = renderWithRouter(<PasswordForm data-testid={'password-form'} onSubmit={async ()=>{}}/>)
         expect(getByTestId('password-form')).toBeInTheDocument();
     });
 });
-    

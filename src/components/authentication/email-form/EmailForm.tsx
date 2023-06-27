@@ -1,20 +1,22 @@
-import React from "react"
-import {Button, ConsusTheme, LoaderWrapper, Text, FormFrame, fontAwesomeToIcon} from "@consus/react-ui"
-import {Form, Formik} from "formik"
-import * as Yup from 'yup';
-import { StandardValidations } from "../../../validations/standard.validations";
-import { FormInput } from "../../form-input/FormInput";
-import {faEnvelope} from "@fortawesome/free-regular-svg-icons";
-import styled from 'styled-components';
+import React from 'react'
+import { Button, ConsusTheme, LoaderWrapper, Text, FormFrame, fontAwesomeToIcon } from '@consus/react-ui'
+import { Form, Formik } from 'formik'
+import * as Yup from 'yup'
+import { StandardValidations } from '../../../validations/standard.validations'
+import { FormInput } from '../../form-input/FormInput'
+import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
+import styled from 'styled-components'
 
 const StyledForm = styled(Form)`
   display: grid;
   grid-template-columns: 1fr;
   grid-gap: ${props => props.theme.spacing.sm}px;
+
   .form-title {
     text-align: center;
   }
 `
+
 export interface EmailFormMessages {
   title: string;
   mail: {
@@ -29,7 +31,9 @@ export interface EmailFormMessages {
 export interface EmailFormProps {
   onSubmit: (values: any) => Promise<void>;
   icon?: { path: string, viewBox: string };
-  messages: EmailFormMessages
+  messages?: EmailFormMessages;
+
+  [props: string]: any;
 }
 
 export const emailFormDefaultMessages = {
@@ -38,22 +42,23 @@ export const emailFormDefaultMessages = {
     error: {
       empty: 'Ingrese una dirección de correo electrónico',
     },
-    label: 'Correo electrónico'
+    label: 'Correo electrónico',
   },
-  button: ''
+  button: '',
 }
 
-export const EmailForm = ({
+export const EmailForm: React.FC<EmailFormProps> = ({
                             icon = fontAwesomeToIcon(faEnvelope),
                             onSubmit,
                             messages = emailFormDefaultMessages,
-                          }: EmailFormProps) => {
-  const handleSubmit = async (values: any, {setSubmitting}: any) => {
+                            ...props
+                          }) => {
+  const handleSubmit = async (values: any, { setSubmitting }: any) => {
     try {
-      await onSubmit(values);
+      await onSubmit(values)
     } catch (e) {
-      setSubmitting(false);
-      throw(e);
+      setSubmitting(false)
+      throw(e)
     }
   }
 
@@ -64,7 +69,7 @@ export const EmailForm = ({
   }
 
   return <Formik
-    initialValues={{username: ''}}
+    initialValues={{ username: '' }}
     validationSchema={validationSchema()}
     enableReinitialize={true}
     onSubmit={handleSubmit}
@@ -73,11 +78,11 @@ export const EmailForm = ({
         handleSubmit,
         isSubmitting,
       }) => (
-      <FormFrame icon={icon}>
+      <FormFrame icon={icon} {...props}>
         { /** @ts-ignore **/}
         <StyledForm>
           <Text size={'lg'} weight={'semiBold'} className={'form-title'}>{messages.title}</Text>
-          <FormInput type={'email'} maxLength={100} name={'username'} label={messages.mail.label}/>
+          <FormInput type={'email'} maxLength={100} name={'username'} label={messages.mail.label} />
           <LoaderWrapper loading={isSubmitting} center={true}>
             <Button type={'submit'} onClick={handleSubmit}>{messages.button}</Button>
           </LoaderWrapper>

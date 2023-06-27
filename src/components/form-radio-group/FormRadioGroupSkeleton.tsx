@@ -19,6 +19,7 @@ export interface FormRadioGroupSkeletonProps {
   showLabel?: boolean;
   quantity?: number;
   buttonWidth?: string;
+  [props: string]: any;
 }
 
 export const FormRadioGroupSkeleton = ({
@@ -26,9 +27,10 @@ export const FormRadioGroupSkeleton = ({
                                          labelWidth = 150,
                                          quantity = 5,
                                          buttonWidth = '125px',
+  ...props
                                        }: FormRadioGroupSkeletonProps) => {
 
-  return (<div>
+  return (<div {...props}>
     {
       showLabel && <SkeletonLabel width={labelWidth} />
     }

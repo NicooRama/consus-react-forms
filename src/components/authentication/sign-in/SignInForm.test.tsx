@@ -1,10 +1,9 @@
 import {SignInForm} from "./SignInForm";
-import {render} from "../../../test/test.utils";
+import { renderWithRouter } from '../../../../test/test.utils'
 
 describe('<SignInForm />', () => {
     it('renders <SignInForm /> successfully', () => {
-        const {getByTestId} = render(<SignInForm data-testid={'sign-in-form'}/>)
+        const {getByTestId} = renderWithRouter(<SignInForm data-testid={'sign-in-form'} onSubmit={async() => {}}/>)
         expect(getByTestId('sign-in-form')).toBeInTheDocument();
     });
 });
-    

@@ -16,10 +16,11 @@ export const FormControlWrapper: React.FC<FormControlWrapperProps> = ({
                                        children,
                                        errorMessage: ErrorMessage,
                                        fast = false,
+                                        ...props
                                    }) => {
     const FormikField = fast ? FastField : Field;
 
-    return (<div className={className}>
+    return (<div className={className} {...props}>
         {label && <label htmlFor={name} className={'form-label'}>{label}</label>}
         <FormikField name={name}>
             {({field, form}: any) => {

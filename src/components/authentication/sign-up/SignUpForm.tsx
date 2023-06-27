@@ -1,13 +1,13 @@
-import React from "react"
-import {Button, ConsusTheme, FormFrame, LoaderWrapper, Text} from "@consus/react-ui"
-import {Form, Formik} from "formik"
-import * as Yup from 'yup';
-import styled from "styled-components";
-import { Link } from "react-router-dom";
-import {passwordValidation} from "../authentication.validations";
-import { StandardValidations } from "../../../validations/standard.validations";
-import { FormInput } from "../../form-input/FormInput";
-import { signUpIcon } from "../auth.icons";
+import React from 'react'
+import { Button, ConsusTheme, FormFrame, LoaderWrapper, Text } from '@consus/react-ui'
+import { Form, Formik } from 'formik'
+import * as Yup from 'yup'
+import styled from 'styled-components'
+import { Link } from 'react-router-dom'
+import { passwordValidation } from '../authentication.validations'
+import { StandardValidations } from '../../../validations/standard.validations'
+import { FormInput } from '../../form-input/FormInput'
+import { signUpIcon } from '../auth.icons'
 
 const styles = (theme: ConsusTheme) => ({
   display: 'grid',
@@ -15,16 +15,17 @@ const styles = (theme: ConsusTheme) => ({
   gridGap: theme.spacing.sm,
   '.form-title': {
     textAlign: 'center',
-  }
-});
+  },
+})
 
 const TermsAndConditionsText = styled.div`
   font-size: 12px;
+
   a {
-    color: ${({theme}: any) => theme.colors.text};
+    color: ${({ theme }: any) => theme.colors.text};
 
     &:hover {
-      color: ${({theme}: any) => theme.colors.primary.normal};
+      color: ${({ theme }: any) => theme.colors.primary.normal};
     }
   }
 `
@@ -54,7 +55,9 @@ export interface SignUpFormProps {
       button: string;
     }
     button: string
-  }
+  },
+
+  [props: string]: any;
 }
 
 export const defaultSingUpMessages = {
@@ -63,7 +66,7 @@ export const defaultSingUpMessages = {
     error: {
       empty: 'Ingrese una dirección de correo electrónico',
     },
-    label: 'Correo electrónico'
+    label: 'Correo electrónico',
   },
   password: {
     error: {
@@ -75,35 +78,36 @@ export const defaultSingUpMessages = {
   },
   terms: {
     description: 'Al registrarte estas de acuerdo con nuestros ',
-    button: 'terminos y condiciones'
+    button: 'terminos y condiciones',
   },
-  button: 'Registrarse'
+  button: 'Registrarse',
 }
 
-export const SignUpForm = ({
-                             onSubmit,
-                             messages = defaultSingUpMessages,
-                             termsAndConditionsLink = '/terminos-y-condiciones'
-                           }: SignUpFormProps) => {
+export const SignUpForm: React.FC<SignUpFormProps> = ({
+                                                        onSubmit,
+                                                        messages = defaultSingUpMessages,
+                                                        termsAndConditionsLink = '/terminos-y-condiciones',
+                                                        ...props
+                                                      }) => {
 
-  const handleSubmit = async (values: any, {setSubmitting}: any) => {
+  const handleSubmit = async (values: any, { setSubmitting }: any) => {
     try {
-      await onSubmit(values);
+      await onSubmit(values)
     } catch (e) {
-      setSubmitting(false);
-      throw(e);
+      setSubmitting(false)
+      throw(e)
     }
   }
 
   const validationSchema = () => {
     return Yup.object().shape({
       username: StandardValidations.mail(messages.mail.error.empty),
-      password: passwordValidation(messages.password.error.min, messages.password.error.max, messages.password.error.empty)
+      password: passwordValidation(messages.password.error.min, messages.password.error.max, messages.password.error.empty),
     })
   }
 
   return <Formik
-    initialValues={{username: '', password: ''}}
+    initialValues={{ username: '', password: '' }}
     validationSchema={validationSchema()}
     enableReinitialize={true}
     onSubmit={handleSubmit}
@@ -112,13 +116,13 @@ export const SignUpForm = ({
         handleSubmit,
         isSubmitting,
       }) => (
-      <FormFrame icon={signUpIcon}>
+      <FormFrame icon={signUpIcon} {...props}>
         { /** @ts-ignore **/}
         <Form>
           <Text size={'lg'} weight={'semiBold'} className={'form-title'}>{messages.title}</Text>
-          <FormInput type={'email'} maxLength={100} name={'username'} label={messages.mail.label}/>
-          <FormInput type={'password'} maxLength={16} name={'password'} label={messages.password.label}/>
-          <TermsAndConditionsText >
+          <FormInput type={'email'} maxLength={100} name={'username'} label={messages.mail.label} />
+          <FormInput type={'password'} maxLength={16} name={'password'} label={messages.password.label} />
+          <TermsAndConditionsText>
             {messages.terms.description} <Link to={termsAndConditionsLink}>{messages.terms.button}</Link>
           </TermsAndConditionsText>
           <LoaderWrapper loading={isSubmitting} center={true}>
