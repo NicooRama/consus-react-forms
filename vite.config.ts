@@ -24,9 +24,16 @@ export default defineConfig((configEnv) => ({
       fileName: (format) => `consus-react-forms.${format}.js`,
     },
     rollupOptions: {
-      external: [
-        ...Object.keys(packageJson.peerDependencies)
-      ],
+      external: [...Object.keys(packageJson.peerDependencies)],
+      output: {
+        interop: 'auto',
+        exports: 'named',
+        globals: {
+          react: 'React',
+          'styled-components': 'styled',
+          'formik': 'formik',
+        },
+      },
     },
   },
 }))

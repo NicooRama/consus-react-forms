@@ -6,57 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="cc27aef5-6999-4319-b1b2-86463a231da2" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jest.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/jest.config.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/jest.setup.ts" beforeDir="false" afterPath="$PROJECT_DIR$/jest.setup.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/__mocks__/@consus/react-ui.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/activation/ActivateAccountEmailPage.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/activation/ActivateAccountEmailPage.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/activation/ActivateAccountEmailPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/activation/ActivateAccountEmailPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/activation/ActivationEmailSentPage.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/activation/ActivationEmailSentPage.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/activation/ActivationEmailSentPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/activation/ActivationEmailSentPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/change-password/ChangePasswordSuccessPage.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/change-password/ChangePasswordSuccessPage.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/change-password/ChangePasswordSuccessPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/change-password/ChangePasswordSuccessPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailPage.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailPage.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailSentPage.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailSentPage.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailSentPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/change-password/RecoverPasswordEmailSentPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/email-form/EmailForm.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/email-form/EmailForm.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/email-form/EmailForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/email-form/EmailForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/password-form/PasswordForm.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/password-form/PasswordForm.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/password-form/PasswordForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/password-form/PasswordForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/sign-in/SignInForm.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/sign-in/SignInForm.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/sign-in/SignInForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/sign-in/SignInForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/authentication/sign-up/SignUpForm.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/sign-up/SignUpForm.test.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/authentication/sign-up/SignUpForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/sign-up/SignUpForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-array/FormArray.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-array/FormArray.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-array/FormArray.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-array/FormArray.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-array/FormArrayRow.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-array/FormArrayRow.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-array/FormArrayRow.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-array/FormArrayRow.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-check-option-selector/FormCheckOptionSelector.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-check-option-selector/FormCheckOptionSelector.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-checkbox/FormCheckbox.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-checkbox/FormCheckbox.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-control-wrapper/FormControlWrapper.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-control-wrapper/FormControlWrapper.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-control-wrapper/FormControlWrapper.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-control-wrapper/FormControlWrapper.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-date-time-input/FormDateTimeInput.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-date-time-input/FormDateTimeInput.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-date-time-input/FormDateTimeInput.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-date-time-input/FormDateTimeInput.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-error-message/FormErrorMessage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-error-message/FormErrorMessage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-input-file/FormInputFile.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-input-file/FormInputFile.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-input-image/FormInputImage.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-input-image/FormInputImage.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-input-image/FormInputImage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-input-image/FormInputImage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-input/FormInput.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-input/FormInput.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-input/FormInput.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-input/FormInput.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-input/FormInputSkeleton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-input/FormInputSkeleton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-radio-group/FormRadioGroup.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-radio-group/FormRadioGroup.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-radio-group/FormRadioGroupSkeleton.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-radio-group/FormRadioGroupSkeleton.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-radio-group/FormRadioGroupSkeleton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-radio-group/FormRadioGroupSkeleton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-rich-input/FormRichInput.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-rich-input/FormRichInput.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-rich-input/FormRichInputSkeleton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-rich-input/FormRichInputSkeleton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-select/FormSelect.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-select/FormSelect.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-text-area/FormTextArea.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-text-area/FormTextArea.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-text-area/FormTextArea.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-text-area/FormTextArea.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-typeahead/FormTypeahead.test.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-typeahead/FormTypeahead.test.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-typeahead/FormTypeahead.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-typeahead/FormTypeahead.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/test.utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/test/test.utils.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/vite.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -117,7 +68,7 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v3&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;E:/Proyectos/@consus/react-forms/node_modules/@consus/react-ui&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -309,6 +260,7 @@
       <workItem from="1687563001124" duration="43250000" />
       <workItem from="1687813118239" duration="3000000" />
       <workItem from="1687872761637" duration="4402000" />
+      <workItem from="1688152235522" duration="1315000" />
     </task>
     <servers />
   </component>

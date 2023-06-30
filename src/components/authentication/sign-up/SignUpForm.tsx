@@ -9,14 +9,14 @@ import { StandardValidations } from '../../../validations/standard.validations'
 import { FormInput } from '../../form-input/FormInput'
 import { signUpIcon } from '../auth.icons'
 
-const styles = (theme: ConsusTheme) => ({
-  display: 'grid',
-  gridTemplateColumns: '1fr',
-  gridGap: theme.spacing.sm,
-  '.form-title': {
-    textAlign: 'center',
-  },
-})
+export const StyledFormFrame = styled(FormFrame)`
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: ${({ theme }: any) => theme.spacing.sm}px;
+  .form-title {
+    text-align: center;
+  }
+`
 
 const TermsAndConditionsText = styled.div`
   font-size: 12px;
@@ -116,7 +116,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
         handleSubmit,
         isSubmitting,
       }) => (
-      <FormFrame icon={signUpIcon} {...props}>
+      <StyledFormFrame icon={signUpIcon} {...props}>
         { /** @ts-ignore **/}
         <Form>
           <Text size={'lg'} weight={'semiBold'} className={'form-title'}>{messages.title}</Text>
@@ -129,7 +129,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
             <Button type={'submit'} onClick={handleSubmit}>{messages.button}</Button>
           </LoaderWrapper>
         </Form>
-      </FormFrame>
+      </StyledFormFrame>
     )}
   </Formik>
 }
