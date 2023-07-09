@@ -9,7 +9,7 @@ import { StandardValidations } from '../../../validations/standard.validations'
 import { FormInput } from '../../form-input/FormInput'
 import { signUpIcon } from '../auth.icons'
 
-export const StyledFormFrame = styled(FormFrame)`
+export const StyledForm = styled(Form)`
   display: grid;
   grid-template-columns: 1fr;
   grid-gap: ${({ theme }: any) => theme.spacing.sm}px;
@@ -116,9 +116,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
         handleSubmit,
         isSubmitting,
       }) => (
-      <StyledFormFrame icon={signUpIcon} {...props}>
+      <FormFrame icon={signUpIcon} {...props}>
         { /** @ts-ignore **/}
-        <Form>
+        <StyledForm>
           <Text size={'lg'} weight={'semiBold'} className={'form-title'}>{messages.title}</Text>
           <FormInput type={'email'} maxLength={100} name={'username'} label={messages.mail.label} />
           <FormInput type={'password'} maxLength={16} name={'password'} label={messages.password.label} />
@@ -128,8 +128,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
           <LoaderWrapper loading={isSubmitting} center={true}>
             <Button type={'submit'} onClick={handleSubmit}>{messages.button}</Button>
           </LoaderWrapper>
-        </Form>
-      </StyledFormFrame>
+        </StyledForm>
+      </FormFrame>
     )}
   </Formik>
 }
