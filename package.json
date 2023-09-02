@@ -8,6 +8,7 @@
     "test": "jest --watchAll",
     "test:coverage": "jest --coverage",
     "build": "npm run clean && tsc && vite build",
+    "unsafe:publish": "git add . && git commit -m \"unsafe publish\" && git push origin master && npm version patch && npm publish --access public",
     "clean": "rimraf dist",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",

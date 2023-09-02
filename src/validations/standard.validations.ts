@@ -2,8 +2,9 @@ import * as Yup from "yup";
 import {alphanumericSpace} from "./regularExpressions";
 import validator from 'validator';
 import {StrUtils} from "@consus/js-utils";
+import { StringSchema } from 'yup'
 
-const mail = (msg = "Debe ingresar un mail", formatErrorMsg = "El mail ingresado es incorrecto") => {
+const mail = (msg = "Debe ingresar un mail", formatErrorMsg = "El mail ingresado es incorrecto"): StringSchema => {
     return Yup.string()
       .test('mail', formatErrorMsg, (value: any) => {
           if(StrUtils.isEmpty(value)) return true;

@@ -40,7 +40,7 @@ export interface FormInputImageProps {
     label: string;
   },
   maxSize?: number;
-
+  allowUploadFile?: boolean;
   [props: string]: any;
 }
 
@@ -54,6 +54,7 @@ export const FormInputImage: React.FC<FormInputImageProps> = ({
                                                                   name: 'image.file',
                                                                 },
                                                                 maxSize,
+                                                                allowUploadFile = true,
                                                                 ...props
                                                               }) => {
   const { values } = useFormikContext<any>()
@@ -63,6 +64,8 @@ export const FormInputImage: React.FC<FormInputImageProps> = ({
                name={input.name}
                disabled={!!getIn(values, file.name)}
     />
-    <FormInputFile label={file.label} name={file.name} maxSize={maxSize} />
+    {
+      allowUploadFile && <FormInputFile label={file.label} name={file.name} maxSize={maxSize} />
+    }
   </Container>)
 }
