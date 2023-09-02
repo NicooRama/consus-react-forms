@@ -9,14 +9,14 @@ import { StandardValidations } from '../../../validations/standard.validations'
 import { FormInput } from '../../form-input/FormInput'
 import { signUpIcon } from '../auth.icons'
 
-const styles = (theme: ConsusTheme) => ({
-  display: 'grid',
-  gridTemplateColumns: '1fr',
-  gridGap: theme.spacing.sm,
-  '.form-title': {
-    textAlign: 'center',
-  },
-})
+export const StyledForm = styled(Form)`
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: ${({ theme }: any) => theme.spacing.sm}px;
+  .form-title {
+    text-align: center;
+  }
+`
 
 const TermsAndConditionsText = styled.div`
   font-size: 12px;
@@ -118,7 +118,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
       }) => (
       <FormFrame icon={signUpIcon} {...props}>
         { /** @ts-ignore **/}
-        <Form>
+        <StyledForm>
           <Text size={'lg'} weight={'semiBold'} className={'form-title'}>{messages.title}</Text>
           <FormInput type={'email'} maxLength={100} name={'username'} label={messages.mail.label} />
           <FormInput type={'password'} maxLength={16} name={'password'} label={messages.password.label} />
@@ -128,7 +128,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
           <LoaderWrapper loading={isSubmitting} center={true}>
             <Button type={'submit'} onClick={handleSubmit}>{messages.button}</Button>
           </LoaderWrapper>
-        </Form>
+        </StyledForm>
       </FormFrame>
     )}
   </Formik>

@@ -8,8 +8,8 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/form-input-image/FormInputImage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/form-input-image/FormInputImage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/validations/standard.validations.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/validations/standard.validations.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/authentication/sign-up/SignUpForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/authentication/sign-up/SignUpForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/vite.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,7 +69,7 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;v3&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;F:/Proyectos/consus-react-forms&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -269,6 +269,7 @@
       <workItem from="1692142915340" duration="569000" />
       <workItem from="1692280184627" duration="684000" />
       <workItem from="1693669101703" duration="122000" />
+      <workItem from="1688152235522" duration="1315000" />
     </task>
     <servers />
   </component>
