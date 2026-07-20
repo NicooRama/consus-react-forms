@@ -1,0 +1,195 @@
+import { useEffect, useRef, useState } from 'react'
+import { getIn, useFormikContext } from 'formik'
+import { Button, DatePicker, mobileMediaQuery, OptionSelector, swiperScrollBar } from '@consus/react-ui'
+import { setHours, setMinutes } from 'date-fns'
+import styled from 'styled-components'
+
+import {
+  FormControlWrapper,
+  type FormControlRenderProps,
+} from '../form-control-wrapper/FormControlWrapper'
+import { generateQuarters } from './formDateTimeInput.utils'
+import { showFormErrors } from '../../utils/form.utils'
+import { FormErrorMessage } from '../form-error-message/FormErrorMessage'
+
+export interface FormDateTimeInputProps {
+  name?: string
+  timeName?: string
+  label?: string
+  timeOptions?: string[]
+  className?: string
+  fast?: boolean
+}
+
+type SetFieldValue = (field: string, value: unknown) => void
+
+const Container = styled.div`
+  display: flex;
+  gap: ${({ theme }) => theme.spacing.xs}px;
+  flex-direction: row;
+
+  .react-datepicker-wrapper {
+    min-width: 113px;
+  }
+
+  ${mobileMediaQuery} {
+    flex-direction: column;
+  }
+`
+
+const DatePickerContainer = styled.div`
+  display: flex;
+  gap: ${({ theme }) => theme.spacing.xs}px;
+  flex-direction: row;
+
+  button {
+    height: fit-content;
+    width: fit-content;
+  }
+`
+
+const StyledOptionSelector = styled(OptionSelector)`
+  ${({ theme }) => swiperScrollBar(theme)};
+`
+
+const defaultTimeOptions: string[] = generateQuarters()
+
+const ErrorMessage = ({ name, timeName }: { name: string; timeName?: string }) => {
+  const { touched, errors, submitCount } = useFormikContext()
+  if (showFormErrors(touched, errors, submitCount, name)) {
+    return <FormErrorMessage>{String(getIn(errors, name) ?? '')}</FormErrorMessage>
+  }
+  if (timeName && showFormErrors(touched, errors, submitCount, timeName)) {
+    return <FormErrorMessage>{String(getIn(errors, timeName) ?? '')}</FormErrorMessage>
+  }
+  return null
+}
+
+/** Apply an `HH:mm` string onto a base date, returning a new `Date`. */
+const applyTime = (base: Date, time: string): Date => {
+  const [hours, minutes] = time.split(':')
+  return setHours(setMinutes(base, Number(minutes)), Number(hours))
+}
+
+export const FormDateTimeInput = ({
+  name = 'date',
+  timeName,
+  timeOptions = defaultTimeOptions,
+  label,
+  className,
+  fast,
+}: FormDateTimeInputProps) => {
+  const { values, setFieldValue } = useFormikContext<Record<string, unknown>>()
+  const ref = useRef<HTMLDivElement>(null)
+  const [innerTime, setInnerTime] = useState<string | null>(null)
+
+  const setTime = (time: string, set: SetFieldValue) => {
+    if (timeName) {
+      set(timeName, time)
+    } else {
+      setInnerTime(time)
+    }
+  }
+
+  const getTime = (source: Record<string, unknown>): string | null | undefined => {
+    if (timeName) {
+      return getIn(source, timeName) as string | null | undefined
+    }
+    return innerTime
+  }
+
+  const dateValue = getIn(values, name) as Date | undefined
+  const currentTime = getTime(values)
+
+  useEffect(() => {
+    if (!dateValue) {
+      return
+    }
+    const localeTime = dateValue.toLocaleTimeString()
+    const [hour, minutes] = localeTime.split(':')
+    setTime([hour, minutes].join(':').padStart(5, '0'), setFieldValue)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dateValue])
+
+  useEffect(() => {
+    if (!currentTime) return
+    const timeOptionsSelector = ref.current?.getElementsByClassName('time-options')[0]
+    const buttonsElements = timeOptionsSelector?.getElementsByTagName('button')
+    if (buttonsElements) {
+      const [hourExpected, minutesExpected] = currentTime.split(':')
+      const goalMinutes = Number(minutesExpected)
+      const candidateButtons = [...buttonsElements].filter(
+        (button) => button.innerText && button.innerText.split(':')[0] === hourExpected,
+      )
+      const closest = candidateButtons.reduce<HTMLButtonElement | null>((prevButton, currentButton) => {
+        if (!prevButton) return currentButton
+        const prevMinutes = Number(prevButton.innerText.split(':').pop())
+        const currentMinutes = Number(currentButton.innerText.split(':').pop())
+        return Math.abs(currentMinutes - goalMinutes) < Math.abs(prevMinutes - goalMinutes)
+          ? currentButton
+          : prevButton
+      }, null)
+      closest?.scrollIntoView()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentTime])
+
+  const handleChangeDate = (
+    value: Date,
+    source: Record<string, unknown>,
+    set: SetFieldValue,
+  ) => {
+    let next = value ?? new Date()
+    const time = getTime(source)
+    if (time) {
+      next = applyTime(next, time)
+    }
+    set(name, next)
+  }
+
+  const handleChangeTime = (time: string, source: Record<string, unknown>, set: SetFieldValue) => {
+    setTime(time, set)
+    const date = getIn(source, name) as Date | undefined
+    if (!date || !time) return
+    set(name, applyTime(date, time))
+  }
+
+  return (
+    <FormControlWrapper
+      name={name}
+      label={label}
+      className={className}
+      fast={fast}
+      errorMessage={<ErrorMessage name={name} timeName={timeName} />}
+    >
+      {({ form, field }: FormControlRenderProps) => (
+        <Container ref={ref}>
+          <DatePickerContainer>
+            <DatePicker
+              selected={field.value as Date | null | undefined}
+              dateFormat={'dd/MM/yyyy'}
+              showTimeSelect={false}
+              placeholderText={label}
+              inline={false}
+              onChange={(value: Date) => handleChangeDate(value, form.values, form.setFieldValue)}
+              onBlur={() => form.setFieldTouched(field.name, true)}
+            />
+            {timeName && (
+              <Button variant={'secondary'} color={'gray.darken'} onClick={() => {}} type={'button'}>
+                {getTime(form.values)}
+              </Button>
+            )}
+          </DatePickerContainer>
+          <StyledOptionSelector
+            className={'time-options'}
+            options={timeOptions}
+            selected={getTime(form.values) ?? undefined}
+            onChange={(value) =>
+              handleChangeTime((value as string) ?? '', form.values, form.setFieldValue)
+            }
+          />
+        </Container>
+      )}
+    </FormControlWrapper>
+  )
+}
