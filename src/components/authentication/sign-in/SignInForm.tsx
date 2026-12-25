@@ -3,53 +3,22 @@ import { Button, type ButtonProps, FormFrame, Text } from '@consus/react-ui'
 import { Form, Formik, type FormikHelpers } from 'formik'
 import * as Yup from 'yup'
 import { Link, type LinkProps } from 'react-router-dom'
-import styled from 'styled-components'
 
 import { StandardValidations } from '../../../validations/standard.validations'
 import { signInIcon } from '../auth.icons'
 import { FormInput } from '../../form-input/FormInput'
 import { SubmitButton } from '../../submit-button/SubmitButton'
 
-const StyledForm = styled(Form)`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
+/** Una columna con la separación estándar entre campos, compartida por los formularios de auth. */
+const AUTH_FORM = 'grid grid-cols-1 gap-2'
 
-  .form-title {
-    text-align: center;
-  }
-
-  .recover-links {
-    display: flex;
-
-    a {
-      padding: 0;
-      border: 0;
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-
-      &:first-of-type {
-        margin-right: auto;
-      }
-
-      &:last-of-type {
-        text-align: right;
-      }
-    }
-  }
-
-  .submit-container {
-    display: flex;
-    text-align: right;
-
-    &:last-child {
-      margin-left: auto;
-    }
-  }
-`
+/*
+ * Los dos links de recuperación se empujan a los extremos de la fila.
+ * `mr-auto` sobre el primero y no `justify-between` sobre el contenedor: así el
+ * layout no cambia si alguno de los dos no se renderiza.
+ */
+const RECOVER_LINKS = 'flex'
+const RECOVER_LINK = 'border-0 p-0 no-underline hover:underline'
 
 /** `Button` rendered as a react-router `Link` (accepts the extra `to` prop). */
 const RouterButton = Button as ComponentType<ButtonProps & Omit<LinkProps, 'children'>>
@@ -137,24 +106,34 @@ export const SignInForm = ({
       onSubmit={handleSubmit}
     >
       <FormFrame icon={signInIcon} {...props}>
-        <StyledForm>
-          <Text size="lg" weight="semiBold" className="form-title">
+        <Form className={AUTH_FORM}>
+          <Text size="lg" weight="semiBold" className="form-title text-center">
             {messages.title}
           </Text>
           <FormInput type="email" maxLength={100} name="username" label={messages.username.label} />
           <FormInput type="password" maxLength={16} name="password" label={messages.password.label} />
-          <div className="recover-links">
-            <RouterButton tag={Link} to={recoverPasswordLink} variant="tertiary">
+          <div className={RECOVER_LINKS}>
+            <RouterButton
+              asChild={Link}
+              to={recoverPasswordLink}
+              variant="tertiary"
+              className={`${RECOVER_LINK} mr-auto`}
+            >
               {messages.recoverPassword}
             </RouterButton>
-            <RouterButton tag={Link} to={activateAccountLink} variant="tertiary">
+            <RouterButton
+              asChild={Link}
+              to={activateAccountLink}
+              variant="tertiary"
+              className={`${RECOVER_LINK} text-right`}
+            >
               {messages.activateAccount}
             </RouterButton>
           </div>
-          <div className="submit-container">
+          <div className="submit-container ml-auto flex text-right">
             <SubmitButton>{messages.button}</SubmitButton>
           </div>
-        </StyledForm>
+        </Form>
       </FormFrame>
     </Formik>
   )

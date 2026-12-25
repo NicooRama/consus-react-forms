@@ -1,25 +1,15 @@
-import styled from 'styled-components'
-
 import { FormInput, type FormInputProps } from '../form-input/FormInput'
 import type { FormArrayButton } from './FormArray'
+import { cx } from '../../utils/cx'
 
-const Container = styled.div`
-  display: flex;
-  align-items: center;
-
-  &.form-array-row + .form-array-row {
-    margin-top: ${({ theme }) => theme.spacing.xs}px;
-  }
-
-  .form-array-add-button,
-  .form-array-input {
-    margin-right: ${({ theme }) => theme.spacing.xs}px;
-  }
-
-  .form-array-input {
-    width: 100%;
-  }
-`
+/**
+ * Separación entre filas consecutivas.
+ *
+ * Va como variante de hermano adyacente y no como `mt-1` fijo porque la primera
+ * fila no debe llevar margen: quien renderiza las filas es la función `children`
+ * del consumidor, así que el componente no sabe cuál es la primera.
+ */
+const ROW = 'form-array-row flex items-center [.form-array-row+&]:mt-1'
 
 export interface FormArrayRowProps<T = unknown>
   extends Omit<FormInputProps, 'name' | 'value'> {
@@ -48,15 +38,15 @@ export const FormArrayRow = <T,>({
   'data-testid': dataTestId,
   ...props
 }: FormArrayRowProps<T>) => (
-  <Container className={`form-array-row ${className}`} data-testid={dataTestId}>
+  <div className={cx(ROW, className)} data-testid={dataTestId}>
     <FormInput
       name={name}
-      className="form-array-input"
+      className="form-array-input mr-1 w-full"
       fast={fast}
       placeholder={`${placeholder} ${index + 1}`}
       {...props}
     />
-    <AddButton className="form-array-add-button" />
+    <AddButton className="form-array-add-button mr-1" />
     <RemoveButton className="form-array-remove-button" />
-  </Container>
+  </div>
 )

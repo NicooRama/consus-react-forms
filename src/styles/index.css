@@ -1,0 +1,98 @@
+/**
+ * Entry CSS de `@consus/react-forms`.
+ *
+ * Compila a `dist/consus-react-forms.css`. El consumidor lo importa una vez,
+ * junto con la hoja de la librería base:
+ *
+ *     import '@consus/react-ui/styles.css'
+ *     import '@consus/react-forms/styles.css'
+ *
+ * No necesita instalar ni configurar Tailwind: el CSS ya viene compilado.
+ *
+ * ─── Por qué no `@import 'tailwindcss'` entero ───────────────────────────────
+ * El paquete completo arrastra `preflight` y la base del documento, que ya
+ * viajan en `@consus/react-ui/styles.css` — peer dependency obligatoria, así que
+ * el consumidor SIEMPRE la tiene cargada. Importarlo entero acá reimprimiría el
+ * reset y los tokens una segunda vez en la hoja final del consumidor, sin
+ * cambiar un solo pixel. Se traen solo las dos capas que sí hacen falta: el
+ * theme (para que existan los namespaces) y el motor de utilities.
+ */
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/**
+ * El motor de utilities escanea `src/`: cada clase que use un componente entra
+ * al bundle, y lo que no se usa no se emite.
+ */
+@source '../';
+
+@theme {
+  /*
+   * Reproduce el `--breakpoint-mobile` de `@consus/react-ui` para poder portar
+   * los usos de `mobileMediaQuery` sin cambiar el valor (768px). Se declara acá
+   * porque los breakpoints generan variantes en tiempo de compilación, y este
+   * build compila su propio CSS: no puede heredarlos de la hoja ya compilada de
+   * la librería base.
+   *
+   * En componentes nuevos, preferir container queries (`@max-md:`).
+   */
+  --breakpoint-mobile: 48rem;
+}
+
+/**
+ * PUENTE TIPOGRÁFICO — el mismo que `@consus/react-ui` declara en su
+ * `tokens/theme.css`.
+ *
+ * Sin esto, `text-sm` significaría 14px fijos acá (la escala default de
+ * Tailwind) y la escala fluida de Consus allá: la MISMA clase con dos valores
+ * distintos según qué librería renderizó el elemento. Se replica el bloque para
+ * que un label de formulario y un `<Text size="sm">` midan lo mismo.
+ *
+ * `inline` es obligatorio: sin él Tailwind congela el valor de `:root` en la
+ * utility y el override de `[data-theme='dark']` nunca llega.
+ *
+ * El resto de los namespaces NO se replica. Los pocos colores que los
+ * formularios necesitan se referencian con la sintaxis de valor arbitrario desde
+ * CSS var (`text-(--consus-fg-brand)`), que es el escape hatch documentado y no
+ * necesita alias — así el rebrand del consumidor llega por la misma cascada sin
+ * una segunda copia del mapeo que pueda quedar desfasada.
+ */
+@theme inline {
+  --font-sans: var(--consus-font-sans);
+
+  --text-xxs: var(--consus-text-xxs);
+  --text-xs: var(--consus-text-xs);
+  --text-sm: var(--consus-text-sm);
+  --text-md: var(--consus-text-md);
+  --text-base: var(--consus-text-md);
+  --text-lg: var(--consus-text-lg);
+  --text-xlg: var(--consus-text-xlg);
+  --text-xxlg: var(--consus-text-xxlg);
+  --text-xxxlg: var(--consus-text-xxxlg);
+
+  --font-weight-light: var(--consus-weight-light);
+  --font-weight-normal: var(--consus-weight-regular);
+  --font-weight-semibold: var(--consus-weight-semibold);
+  --font-weight-bold: var(--consus-weight-bold);
+
+  --radius-sm: var(--consus-radius-sm);
+  --radius-md: var(--consus-radius-md);
+  --radius-lg: var(--consus-radius-lg);
+  --radius-xl: var(--consus-radius-xl);
+}
+
+@layer components {
+  /**
+   * Label de un control de formulario.
+   *
+   * Vive en CSS y no como utilities sobre el elemento porque `form-label` es
+   * parte del contrato público desde v3: hay apps que la usan como gancho de
+   * estilo propio. Si el margen se fuera a las utilities del `<label>`, esas
+   * apps perderían el estilo base al que hoy le agregan cosas.
+   */
+  .form-label {
+    display: inline-block;
+    margin-bottom: var(--consus-space-1);
+  }
+}

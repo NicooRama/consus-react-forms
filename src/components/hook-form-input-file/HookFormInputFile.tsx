@@ -2,19 +2,10 @@ import { useState, type ChangeEvent, type ComponentProps, type ComponentPropsWit
 import { useFormContext, useFormState, get } from 'react-hook-form'
 import { IconButton } from '@consus/react-ui'
 import { faUpload } from '@fortawesome/free-solid-svg-icons'
-import styled, { css } from 'styled-components'
 
 import { FormErrorMessage } from '../form-error-message/FormErrorMessage'
 import type { HookFormControlWrapperProps } from '../hook-form-control-wrapper/HookFormControlWrapper'
-
-const StyledIconButton = styled(IconButton)<{ $hasLabel?: boolean }>`
-  ${({ $hasLabel }) =>
-    !$hasLabel
-      ? css`
-          gap: 0;
-        `
-      : ''}
-`
+import { cx } from '../../utils/cx'
 
 export interface HookFormInputFileProps
   extends Omit<HookFormControlWrapperProps, 'children'>,
@@ -92,13 +83,16 @@ export const HookFormInputFile = ({
     <div className={className}>
       <div>
         <label htmlFor={name}>
-          <StyledIconButton
+          <IconButton
             type="button"
             onClick={() => {}}
             icon={faUpload}
-            $hasLabel={!!label}
             variant="secondary"
             {...buttonProps}
+            /* Sin label el botón es solo icono: el gap dejaría un hueco a la derecha.
+               Va después del spread para componerse con la clase del consumidor
+               en vez de que una la pise a la otra. */
+            className={cx(!label && 'gap-0', buttonProps.className)}
           >
             <>
               {!!label && label}
@@ -113,7 +107,7 @@ export const HookFormInputFile = ({
                 {...props}
               />
             </>
-          </StyledIconButton>
+          </IconButton>
         </label>
         {!ErrorMessage
           ? (showError || errorMessage) && (

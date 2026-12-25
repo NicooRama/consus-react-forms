@@ -3,6 +3,7 @@ import { readdirSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
@@ -56,6 +57,10 @@ const isExternal = (id: string): boolean => {
 export default defineConfig({
   plugins: [
     react(),
+    // Compila el CSS de Tailwind DENTRO de este build. El consumidor recibe
+    // `consus-react-forms.css` ya generado y no necesita instalar ni configurar
+    // Tailwind para usar la librería.
+    tailwindcss(),
     dts({
       include: ['src'],
       exclude: ['**/*.stories.tsx', '**/*.test.tsx', '**/*.test.ts', 'vitest.setup.ts'],
@@ -63,10 +68,10 @@ export default defineConfig({
       rollupTypes: false,
     }),
   ],
-  // The local `@consus/react-ui` is linked via file:, so force a single copy of
-  // React / styled-components to avoid duplicate-instance issues.
+  // `@consus/react-ui` is a peer dependency, so force a single copy of React to
+  // avoid duplicate-instance issues when it is linked locally.
   resolve: {
-    dedupe: ['react', 'react-dom', 'styled-components'],
+    dedupe: ['react', 'react-dom'],
   },
   build: {
     lib: {

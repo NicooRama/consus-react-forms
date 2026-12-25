@@ -3,11 +3,6 @@ import { useFieldArray, useFormContext, useWatch } from 'react-hook-form'
 import { IconButton, PlusButton } from '@consus/react-ui'
 import { faTrashAlt } from '@fortawesome/free-regular-svg-icons'
 import { faPlus } from '@fortawesome/free-solid-svg-icons'
-import styled from 'styled-components'
-
-const StyledPlusButton = styled(PlusButton)`
-  margin-top: ${({ theme }) => theme.spacing.sm}px;
-`
 
 /** A button rendered by `HookFormArray` for a single row (add / remove). */
 export type HookFormArrayButton = ({ className }: { className?: string }) => ReactElement
@@ -44,7 +39,7 @@ export const HookFormArray = <T,>({
       <IconButton
         className={buttonClassName}
         circle
-        color="error.normal"
+        intent="danger"
         icon={faTrashAlt}
         onClick={onClick}
         variant="secondary"
@@ -57,7 +52,7 @@ export const HookFormArray = <T,>({
       <IconButton
         className={buttonClassName}
         circle
-        color="success.dark"
+        intent="success"
         icon={faPlus}
         onClick={onClick}
         variant="secondary"
@@ -83,9 +78,9 @@ export const HookFormArray = <T,>({
           </Fragment>
         ))}
       </div>
-      <StyledPlusButton
+      <PlusButton
         type="button"
-        className="new-element-button"
+        className="new-element-button mt-2"
         onClick={(e: MouseEvent<HTMLButtonElement>) => {
           e.stopPropagation()
           append(onNewElement())

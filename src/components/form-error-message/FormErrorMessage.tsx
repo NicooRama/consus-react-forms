@@ -1,17 +1,15 @@
 import type { ComponentProps, ReactNode } from 'react'
-import styled from 'styled-components'
 import { Text } from '@consus/react-ui'
 
-const StyledText = styled(Text)`
-  margin-top: ${({ theme }) => theme.spacing.xxs}px;
-`
+import { cx } from '../../utils/cx'
 
-export interface FormErrorMessageProps extends Omit<ComponentProps<typeof Text>, 'children' | 'color' | 'size'> {
+export interface FormErrorMessageProps
+  extends Omit<ComponentProps<typeof Text>, 'children' | 'color' | 'intent' | 'size'> {
   children: ReactNode
 }
 
-export const FormErrorMessage = ({ children, ...props }: FormErrorMessageProps) => (
-  <StyledText color="error.normal" size="xs" {...props}>
+export const FormErrorMessage = ({ children, className, ...props }: FormErrorMessageProps) => (
+  <Text intent="danger" size="xs" className={cx('mt-0.5', className)} {...props}>
     {children}
-  </StyledText>
+  </Text>
 )

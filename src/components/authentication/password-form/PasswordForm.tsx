@@ -3,20 +3,13 @@ import { FormFrame, Text, fontAwesomeToIcon } from '@consus/react-ui'
 import { Form, Formik, type FormikHelpers } from 'formik'
 import * as Yup from 'yup'
 import { faLock } from '@fortawesome/free-solid-svg-icons'
-import styled from 'styled-components'
 
 import { FormInput } from '../../form-input/FormInput'
 import { SubmitButton } from '../../submit-button/SubmitButton'
 import { passwordValidation } from '../authentication.validations'
 
-const StyledForm = styled(Form)`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-  .form-title {
-    text-align: center;
-  }
-`
+/** Una columna con la separación estándar entre campos, compartida por los formularios de auth. */
+const AUTH_FORM = 'grid grid-cols-1 gap-2'
 
 export interface PasswordFormMessages {
   title: string
@@ -83,13 +76,13 @@ export const PasswordForm = ({
       onSubmit={handleSubmit}
     >
       <FormFrame icon={fontAwesomeToIcon(faLock)} {...props}>
-        <StyledForm>
-          <Text size="lg" weight="semiBold" className="form-title">
+        <Form className={AUTH_FORM}>
+          <Text size="lg" weight="semiBold" className="form-title text-center">
             {messages.title}
           </Text>
           <FormInput type="password" maxLength={16} name={name} label={messages.password.label} />
           <SubmitButton>{messages.button}</SubmitButton>
-        </StyledForm>
+        </Form>
       </FormFrame>
     </Formik>
   )

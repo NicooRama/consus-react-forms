@@ -3,21 +3,13 @@ import { FormFrame, type IconInterface, Text, fontAwesomeToIcon } from '@consus/
 import { Form, Formik, type FormikHelpers } from 'formik'
 import * as Yup from 'yup'
 import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
-import styled from 'styled-components'
 
 import { StandardValidations } from '../../../validations/standard.validations'
 import { FormInput } from '../../form-input/FormInput'
 import { SubmitButton } from '../../submit-button/SubmitButton'
 
-const StyledForm = styled(Form)`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-
-  .form-title {
-    text-align: center;
-  }
-`
+/** Una columna con la separación estándar entre campos, compartida por los formularios de auth. */
+const AUTH_FORM = 'grid grid-cols-1 gap-2'
 
 interface EmailFormValues {
   username: string
@@ -82,13 +74,13 @@ export const EmailForm = ({
       onSubmit={handleSubmit}
     >
       <FormFrame icon={icon} {...props}>
-        <StyledForm>
-          <Text size="lg" weight="semiBold" className="form-title">
+        <Form className={AUTH_FORM}>
+          <Text size="lg" weight="semiBold" className="form-title text-center">
             {messages.title}
           </Text>
           <FormInput type="email" maxLength={100} name="username" label={messages.mail.label} />
           <SubmitButton>{messages.button}</SubmitButton>
-        </StyledForm>
+        </Form>
       </FormFrame>
     </Formik>
   )

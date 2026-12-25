@@ -2,7 +2,6 @@ import type { ComponentProps } from 'react'
 import { FormFrame, Text } from '@consus/react-ui'
 import { Form, Formik, type FormikHelpers } from 'formik'
 import * as Yup from 'yup'
-import styled from 'styled-components'
 import { Link } from 'react-router-dom'
 
 import { passwordValidation } from '../authentication.validations'
@@ -11,26 +10,19 @@ import { FormInput } from '../../form-input/FormInput'
 import { SubmitButton } from '../../submit-button/SubmitButton'
 import { signUpIcon } from '../auth.icons'
 
-export const StyledForm = styled(Form)`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-  .form-title {
-    text-align: center;
-  }
-`
+/** Una columna con la separación estándar entre campos, compartida por los formularios de auth. */
+const AUTH_FORM = 'grid grid-cols-1 gap-2'
 
-const TermsAndConditionsText = styled.div`
-  font-size: 12px;
-
-  a {
-    color: ${({ theme }) => theme.colors.text};
-
-    &:hover {
-      color: ${({ theme }) => theme.colors.primary.normal};
-    }
-  }
-`
+/*
+ * El link hereda el color del texto y solo se distingue al hover. Los selectores
+ * descendientes son necesarios porque el `<a>` viene del `children` que arma el
+ * consumidor con `messages.terms`, no de un elemento propio.
+ */
+const TERMS = [
+  'text-xs',
+  '[&_a]:text-(--consus-fg-default)',
+  '[&_a]:hover:text-(--consus-fg-brand)',
+].join(' ')
 
 interface SignUpFormValues {
   username: string
@@ -125,17 +117,17 @@ export const SignUpForm = ({
       onSubmit={handleSubmit}
     >
       <FormFrame icon={signUpIcon} {...props}>
-        <StyledForm>
-          <Text size="lg" weight="semiBold" className="form-title">
+        <Form className={AUTH_FORM}>
+          <Text size="lg" weight="semiBold" className="form-title text-center">
             {messages.title}
           </Text>
           <FormInput type="email" maxLength={100} name="username" label={messages.mail.label} />
           <FormInput type="password" maxLength={16} name="password" label={messages.password.label} />
-          <TermsAndConditionsText>
+          <div className={TERMS}>
             {messages.terms.description} <Link to={termsAndConditionsLink}>{messages.terms.button}</Link>
-          </TermsAndConditionsText>
+          </div>
           <SubmitButton>{messages.button}</SubmitButton>
-        </StyledForm>
+        </Form>
       </FormFrame>
     </Formik>
   )

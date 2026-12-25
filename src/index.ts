@@ -21,6 +21,7 @@ export type {
 export { FormErrorMessage } from './components/form-error-message/FormErrorMessage'
 export type { FormErrorMessageProps } from './components/form-error-message/FormErrorMessage'
 export { FormContainer } from './components/form.layout'
+export type { FormContainerProps } from './components/form.layout'
 export { SubmitButton } from './components/submit-button/SubmitButton'
 export type { SubmitButtonProps } from './components/submit-button/SubmitButton'
 export { ConsusFormGlobalStyles } from './components/ConsusFormGlobalStyles'

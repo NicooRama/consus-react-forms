@@ -2,19 +2,11 @@ import { useState, type ChangeEvent, type ComponentPropsWithoutRef, type ReactNo
 import { Field, getIn, type FormikProps } from 'formik'
 import { IconButton, type IconButtonProps } from '@consus/react-ui'
 import { faUpload } from '@fortawesome/free-solid-svg-icons'
-import styled, { css } from 'styled-components'
 
 import type { FormControlProps } from '../formControl.props'
 import { FormErrorMessage } from '../form-error-message/FormErrorMessage'
 import { showFormErrors } from '../../utils/form.utils'
-
-const StyledIconButton = styled(IconButton)<{ $hasLabel: boolean }>`
-  ${({ $hasLabel }) =>
-    !$hasLabel &&
-    css`
-      gap: 0;
-    `}
-`
+import { cx } from '../../utils/cx'
 
 export interface FormInputFileProps
   extends FormControlProps,
@@ -99,12 +91,15 @@ export const FormInputFile = ({
         {({ form }: { form: FormikProps<Record<string, unknown>> }) => (
           <div>
             <label htmlFor={name}>
-              <StyledIconButton
+              <IconButton
                 type={'button'}
                 icon={faUpload}
-                $hasLabel={!!label}
                 variant={'secondary'}
                 {...buttonProps}
+                /* Sin label el botón es solo icono: el gap dejaría un hueco a la derecha.
+                   Va después del spread para componerse con la clase del consumidor
+                   en vez de que una la pise a la otra. */
+                className={cx(!label && 'gap-0', buttonProps.className)}
               >
                 <>
                   {!!label && label}
@@ -119,7 +114,7 @@ export const FormInputFile = ({
                     {...props}
                   />
                 </>
-              </StyledIconButton>
+              </IconButton>
             </label>
             {!ErrorMessage
               ? (showFormErrors(form.touched, form.errors, form.submitCount, name) ||

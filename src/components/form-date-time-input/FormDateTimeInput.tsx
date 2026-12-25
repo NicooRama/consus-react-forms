@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { getIn, useFormikContext } from 'formik'
-import { Button, DatePicker, mobileMediaQuery, OptionSelector, swiperScrollBar } from '@consus/react-ui'
+import { Button, DatePicker, OptionSelector, swiperScrollBar } from '@consus/react-ui'
 import { setHours, setMinutes } from 'date-fns'
-import styled from 'styled-components'
 
+import { cx } from '../../utils/cx'
 import {
   FormControlWrapper,
   type FormControlRenderProps,
@@ -23,34 +23,17 @@ export interface FormDateTimeInputProps {
 
 type SetFieldValue = (field: string, value: unknown) => void
 
-const Container = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  flex-direction: row;
+/*
+ * El `min-width` apunta a `.react-datepicker-wrapper`, markup que renderiza
+ * `react-datepicker` y no este componente: sin ancho mínimo el wrapper colapsa
+ * al del texto y la fecha queda cortada. Por eso va como selector descendiente
+ * y no como una utility sobre un elemento propio.
+ */
+const CONTAINER =
+  'flex flex-row gap-1 max-mobile:flex-col [&_.react-datepicker-wrapper]:min-w-[113px]'
 
-  .react-datepicker-wrapper {
-    min-width: 113px;
-  }
-
-  ${mobileMediaQuery} {
-    flex-direction: column;
-  }
-`
-
-const DatePickerContainer = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  flex-direction: row;
-
-  button {
-    height: fit-content;
-    width: fit-content;
-  }
-`
-
-const StyledOptionSelector = styled(OptionSelector)`
-  ${({ theme }) => swiperScrollBar(theme)};
-`
+/** El botón de hora se ajusta al contenido para no estirarse a la altura del datepicker. */
+const DATE_PICKER_CONTAINER = 'flex flex-row gap-1 [&_button]:h-fit [&_button]:w-fit'
 
 const defaultTimeOptions: string[] = generateQuarters()
 
@@ -163,8 +146,8 @@ export const FormDateTimeInput = ({
       errorMessage={<ErrorMessage name={name} timeName={timeName} />}
     >
       {({ form, field }: FormControlRenderProps) => (
-        <Container ref={ref}>
-          <DatePickerContainer>
+        <div ref={ref} className={CONTAINER}>
+          <div className={DATE_PICKER_CONTAINER}>
             <DatePicker
               selected={field.value as Date | null | undefined}
               dateFormat={'dd/MM/yyyy'}
@@ -175,20 +158,20 @@ export const FormDateTimeInput = ({
               onBlur={() => form.setFieldTouched(field.name, true)}
             />
             {timeName && (
-              <Button variant={'secondary'} color={'gray.darken'} onClick={() => {}} type={'button'}>
+              <Button variant={'secondary'} intent={'neutral'} onClick={() => {}} type={'button'}>
                 {getTime(form.values)}
               </Button>
             )}
-          </DatePickerContainer>
-          <StyledOptionSelector
-            className={'time-options'}
+          </div>
+          <OptionSelector
+            className={cx('time-options', swiperScrollBar())}
             options={timeOptions}
             selected={getTime(form.values) ?? undefined}
             onChange={(value) =>
               handleChangeTime((value as string) ?? '', form.values, form.setFieldValue)
             }
           />
-        </Container>
+        </div>
       )}
     </FormControlWrapper>
   )

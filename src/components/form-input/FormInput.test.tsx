@@ -1,21 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ThemeProvider } from 'styled-components'
-import { consusTheme } from '@consus/react-ui'
 import { Formik, Form } from 'formik'
 
 import { FormInput } from './FormInput'
 
+/*
+ * Sin `ThemeProvider`: desde v5 el theme son custom properties de CSS, así que
+ * no hay contexto de React que montar. Lo que se verifica acá es el binding con
+ * Formik, no el estilo — los tests corren con `css: false`.
+ */
 const renderInForm = (initial = { email: '' }) =>
   render(
-    <ThemeProvider theme={consusTheme}>
-      <Formik initialValues={initial} onSubmit={() => {}}>
-        <Form>
-          <FormInput name="email" label="Email" />
-        </Form>
-      </Formik>
-    </ThemeProvider>,
+    <Formik initialValues={initial} onSubmit={() => {}}>
+      <Form>
+        <FormInput name="email" label="Email" />
+      </Form>
+    </Formik>,
   )
 
 describe('FormInput', () => {

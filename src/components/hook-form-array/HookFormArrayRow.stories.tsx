@@ -36,7 +36,7 @@ export const Primary: Story = {
       <IconButton
         className={className}
         circle
-        color="success.dark"
+        intent="success"
         icon={faPlus}
         onClick={() => console.log('insert(index + 1, onNewElement())')}
         variant="secondary"
@@ -46,7 +46,7 @@ export const Primary: Story = {
       <IconButton
         className={className}
         circle
-        color="error.normal"
+        intent="danger"
         icon={faTrashAlt}
         onClick={() => console.log('remove(index)')}
         variant="secondary"

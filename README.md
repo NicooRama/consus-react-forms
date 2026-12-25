@@ -5,7 +5,7 @@ Modern rebuild of the Consus React forms library. Same public API as the legacy 
 
 Thin adapter layer over [`@consus/react-ui`](../consus-ui): each control binds a UI primitive to
 **Formik** (`Form*`) or **react-hook-form** (`HookForm*`). Built with **React 19 (18+ compatible)**,
-**styled-components v6**, **Vite (multi-entry library)**, **Vitest**, and **Storybook 10**.
+**Tailwind v4**, **Vite (multi-entry library)**, **Vitest**, and **Storybook 10**.
 
 ---
 
@@ -19,10 +19,25 @@ Same autocomplete-killers as the UI library, now fixed:
 | `React.FC` + `any` render callbacks | Plain typed components; render bodies typed with `FormControlRenderProps` / `HookFormRenderProps` |
 | `moment` (deprecated) in date-time controls | Replaced with `date-fns` (matches `@consus/react-ui`) |
 | `@consus/js-utils` runtime dep | Inlined the few helpers used |
-| `moduleResolution: node` + styled-components v5 | `moduleResolution: Bundler`, styled-components v6 |
+| `moduleResolution: node` + styled-components v5 | `moduleResolution: Bundler`, Tailwind v4 |
 
-The theme is fully typed inside styled blocks because the `DefaultTheme` augmentation ships from
-`@consus/react-ui` (a peer) and is pulled into the type graph.
+---
+
+## v5 — sin styled-components
+
+v5 sigue a `@consus/react-ui` v5: **no hay CSS-in-JS ni `ThemeProvider`**. Los controles se
+construyen con utilities de Tailwind y leen los mismos design tokens (`--consus-*`) que la
+librería base, así que heredan el modo claro/oscuro y el rebrand del consumidor por cascada.
+
+Qué cambia al actualizar desde v4:
+
+| v4 | v5 |
+| --- | --- |
+| `<ThemeProvider theme={consusTheme}>` | nada — solo importar las dos hojas de estilo |
+| `<ConsusFormGlobalStyles />` | no-op deprecado; los estilos viajan en `styles.css` |
+| `styled(FormContainer)` y demás | los layouts son componentes normales que aceptan `className` |
+| `color="error.normal"` en los botones de `FormArray` | `intent="danger"` |
+| peer dep `styled-components` | eliminada |
 
 ---
 
@@ -30,8 +45,19 @@ The theme is fully typed inside styled blocks because the `DefaultTheme` augment
 
 ```bash
 npm install @consus/react-forms
-npm install @consus/react-ui react react-dom styled-components formik react-hook-form yup
+npm install @consus/react-ui react react-dom formik react-hook-form yup
 ```
+
+Los estilos compilados se importan una vez, **después** de los de la librería base:
+
+```tsx
+import '@consus/react-ui/styles.css'
+import '@consus/react-forms/styles.css'
+```
+
+No hace falta instalar ni configurar Tailwind: el CSS ya viene compilado. La hoja de este paquete
+sólo trae sus propias utilities (~3 KB) — la base del documento y los tokens los aporta
+`@consus/react-ui`, que es peer dependency obligatoria.
 
 `formik`, `react-hook-form`, `yup` and `react-router-dom` are **optional peers** — install only the
 ones the controls you use need (Formik `Form*`, RHF `HookForm*`, `yup` for `StandardValidations`,
@@ -58,7 +84,7 @@ export const LoginForm = () => (
 )
 ```
 
-Mount `ConsusFormGlobalStyles` once (alongside `@consus/react-ui`'s `ConsusGlobalStyles`).
+No hay nada que montar: alcanza con los dos imports de CSS de arriba.
 
 ---
 
@@ -81,9 +107,10 @@ component/story files, 6 tests, `tsc --noEmit` clean, tree-shakeable ESM + CJS +
 
 ### Local development note
 
-For local dev this project consumes `@consus/react-ui` from a packed tarball
-(`file:./consus-react-ui-4.0.1.tgz`) rather than a symlink — a symlinked `file:../consus-ui` pulls
-in that package's dev-only `@types/react`, which produces `TS2742` "cannot be named without a
-reference" errors in generated declarations. When publishing, point the dependency at the real
-npm `@consus/react-ui`. Storybook/tests also need `@consus/react-ui`'s optional peers
-(`react-toastify`, `react-tooltip`, `react-router-dom`) installed so its barrel can be evaluated.
+`@consus/react-ui` se consume desde el registry de npm (`^5.0.0`), no desde un symlink: un
+`file:../consus-ui` symlinkeado arrastra el `@types/react` de dev de ese paquete y produce errores
+`TS2742` ("cannot be named without a reference") en las declaraciones generadas. Si hace falta
+probar un cambio local de la librería base, empaquetarla (`npm pack`) e instalar el tarball.
+
+Storybook y los tests también necesitan los peers opcionales de `@consus/react-ui`
+(`react-toastify`, `react-tooltip`, `react-router-dom`) instalados para poder evaluar su barrel.

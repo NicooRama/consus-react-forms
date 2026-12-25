@@ -1,6 +1,6 @@
 {
   "name": "@consus/react-forms",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": false,
   "type": "module",
   "description": "Modern rebuild of the Consus React forms library — Formik + react-hook-form adapters over @consus/react-ui, with first-class IDE autocomplete.",
@@ -21,6 +21,7 @@
       "require": "./dist/index.cjs",
       "default": "./dist/index.js"
     },
+    "./styles.css": "./dist/consus-react-forms.css",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -36,13 +37,12 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
   },
   "peerDependencies": {
-    "@consus/react-ui": "^4.0.1",
+    "@consus/react-ui": "^5.0.0",
     "formik": "^2.4.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-hook-form": "^7.49.0",
     "react-router-dom": "^6.0.0 || ^7.0.0",
-    "styled-components": "^6.0.0",
     "yup": "^1.2.0"
   },
   "peerDependenciesMeta": {
@@ -60,10 +60,11 @@
     "validator": "^13.15.35"
   },
   "devDependencies": {
-    "@consus/react-ui": "^4.0.1",
+    "@consus/react-ui": "^5.0.0",
     "@hookform/resolvers": "^5.4.0",
     "@storybook/react-vite": "^10.4.6",
     "@storybook/addon-docs": "^10.4.6",
+    "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.5.2",
@@ -83,7 +84,7 @@
     "react-tooltip": "^6.0.8",
     "rimraf": "^6.0.1",
     "storybook": "^10.4.6",
-    "styled-components": "^6.4.3",
+    "tailwindcss": "^4.3.3",
     "typescript": "^5.7.0",
     "vite": "^8.1.3",
     "vite-plugin-dts": "^5.0.3",
